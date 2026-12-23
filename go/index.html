@@ -78,13 +78,7 @@
     attempts += 1;
     statusEl.textContent = '正在确认这一台 Mac 的最新通道…';
     try {
-      // 从 GitHub 的原始文件读取最新地址：push 后很快可见，不必等 Pages 重新构建。
-      var response = await fetch(
-        'https://raw.githubusercontent.com/shuishui1664-ai/zhizhi-studio/main/go/entry.json?ts=' + Date.now(),
-        { cache: 'no-store' }
-      );
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      var entry = await response.json();
+      var entry = await fetchLatestEntry();
       var href = usableEntry(entry);
       if (!href) throw new Error('entry is not usable');
       leaving = true;
@@ -101,6 +95,32 @@
         statusEl.textContent = '这一次没有找到入口。通常是 Mac 刚重启，或者网络暂时断了。';
         retryEl.hidden = false;
       }
+    }
+  }
+
+  async function fetchLatestEntry() {
+    var ts = Date.now();
+    try {
+      // GitHub 的 contents API 更新比 raw CDN 快；用它读取刚刚由 Mac 推上的地址。
+      var response = await fetch(
+        'https://api.github.com/repos/shuishui1664-ai/zhizhi-studio/contents/go/entry.json?ref=main&ts=' + ts,
+        { cache: 'no-store', headers: { 'Accept': 'application/vnd.github+json' } }
+      );
+      if (!response.ok) throw new Error('GitHub API HTTP ' + response.status);
+      var payload = await response.json();
+      var binary = atob(String(payload.content || '').replace(/\s+/g, ''));
+      var bytes = new Uint8Array(binary.length);
+      for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      var text = new TextDecoder('utf-8').decode(bytes);
+      return JSON.parse(text);
+    } catch (apiError) {
+      // API 偶尔限流时才退回 raw；raw 有缓存，可能滞后几分钟；每轮仍会重新取。
+      var raw = await fetch(
+        'https://raw.githubusercontent.com/shuishui1664-ai/zhizhi-studio/main/go/entry.json?ts=' + ts,
+        { cache: 'no-store' }
+      );
+      if (!raw.ok) throw apiError;
+      return await raw.json();
     }
   }
 
