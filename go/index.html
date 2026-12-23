@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>正在进入 · 知止研学工坊</title>
+<style>
+  :root { color-scheme: light; --ink: #2c2a29; --green: #3a5a40; --clay: #a45a3d; --line: #dedad2; --muted: #7d7870; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: #fff; color: var(--ink); }
+  body { min-height: 100vh; display: grid; place-items: center; padding: 36px 24px; font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+  main { width: min(480px, 100%); }
+  .brand { display: flex; align-items: center; gap: 13px; margin-bottom: 76px; }
+  .seal { display: inline-grid; place-items: center; width: 38px; height: 38px; background: var(--clay); color: #fff; font-family: "Songti SC", "STSong", serif; font-size: 15px; line-height: 1.02; letter-spacing: .08em; }
+  .brand-name { font-family: "Songti SC", "STSong", serif; font-size: 20px; letter-spacing: .12em; }
+  .eyebrow { color: var(--green); font-size: 12px; letter-spacing: .24em; margin: 0 0 18px; }
+  h1 { font-family: "Songti SC", "STSong", serif; font-weight: 500; font-size: clamp(32px, 7vw, 44px); line-height: 1.36; letter-spacing: .03em; margin: 0 0 22px; }
+  .status { color: var(--ink); font-size: 16px; line-height: 1.9; margin: 0 0 10px; }
+  .hint { color: var(--muted); font-size: 13px; line-height: 1.8; margin: 0; max-width: 28em; }
+  .actions { display: flex; align-items: center; gap: 18px; margin-top: 34px; min-height: 40px; }
+  button { appearance: none; border: 1px solid var(--green); background: var(--green); color: #fff; font: inherit; font-size: 14px; padding: 10px 20px; cursor: pointer; }
+  button:hover { background: #2f4c35; }
+  button[hidden] { display: none; }
+  a { color: var(--green); font-size: 14px; text-decoration: none; border-bottom: 1px solid rgba(58, 90, 64, .35); }
+  .slow { color: var(--muted); font-size: 13px; line-height: 1.8; margin: 18px 0 0; }
+  .slow[hidden] { display: none; }
+  .rule { width: 44px; height: 1px; background: var(--clay); margin-bottom: 26px; }
+  @media print { .actions, .slow { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <span class="seal" aria-hidden="true">知<br>止</span>
+    <span class="brand-name">知止 · 研学工坊</span>
+  </div>
+  <div class="rule" aria-hidden="true"></div>
+  <p class="eyebrow">固 定 入 口</p>
+  <h1>正在为你打开研学。</h1>
+  <p class="status" id="status" role="status">正在确认这一台 Mac 的最新通道。</p>
+  <p class="hint">这一页只负责指路。入口口令只在你抵达时带着走，不会写在这里。</p>
+  <p class="slow" id="slow" hidden>如果停留超过十秒，通常是 Mac 刚开机或网络正在重连。可以点「再试一次」；也可以稍后回来。</p>
+  <div class="actions">
+    <button id="retry" type="button" hidden>再试一次</button>
+    <a href="../">先读公开成稿</a>
+  </div>
+  <noscript><p class="slow">请启用 JavaScript 后重新打开这一页。</p></noscript>
+</main>
+<script>
+(function () {
+  var statusEl = document.getElementById('status');
+  var retryEl = document.getElementById('retry');
+  var slowEl = document.getElementById('slow');
+  var attempts = 0;
+  var leaving = false;
+  var slowTimer = window.setTimeout(function () {
+    if (!leaving) slowEl.hidden = false;
+  }, 7000);
+
+  function usableEntry(entry) {
+    try {
+      var u = new URL(entry.url);
+      if (u.protocol !== 'https:') return null;
+      if (!/^[a-z0-9-]+\.trycloudflare\.com$/i.test(u.hostname)) return null;
+      u.pathname = '/';
+      u.search = location.search || '';
+      u.hash = location.hash || '';
+      return u.href;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  async function loadEntry() {
+    attempts += 1;
+    statusEl.textContent = '正在确认这一台 Mac 的最新通道…';
+    try {
+      // 从 GitHub 的原始文件读取最新地址：push 后很快可见，不必等 Pages 重新构建。
+      var response = await fetch(
+        'https://raw.githubusercontent.com/shuishui1664-ai/zhizhi-studio/main/go/entry.json?ts=' + Date.now(),
+        { cache: 'no-store' }
+      );
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      var entry = await response.json();
+      var href = usableEntry(entry);
+      if (!href) throw new Error('entry is not usable');
+      leaving = true;
+      window.clearTimeout(slowTimer);
+      statusEl.textContent = '通道已找到，正在打开…';
+      location.replace(href);
+    } catch (err) {
+      if (attempts < 4) {
+        statusEl.textContent = '还没拿到最新通道，正在再试一次…';
+        window.setTimeout(loadEntry, attempts * 900);
+      } else {
+        window.clearTimeout(slowTimer);
+        slowEl.hidden = true;
+        statusEl.textContent = '这一次没有找到入口。通常是 Mac 刚重启，或者网络暂时断了。';
+        retryEl.hidden = false;
+      }
+    }
+  }
+
+  retryEl.addEventListener('click', function () {
+    retryEl.hidden = true;
+    slowEl.hidden = true;
+    attempts = 0;
+    loadEntry();
+  });
+
+  loadEntry();
+})();
+</script>
+</body>
+</html>
