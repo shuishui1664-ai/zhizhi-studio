@@ -56,9 +56,17 @@
   var slowEl = document.getElementById('slow');
   var attempts = 0;
   var leaving = false;
+  var keyStore = 'zhizhi_share_key';
   var slowTimer = window.setTimeout(function () {
     if (!leaving) slowEl.hidden = false;
   }, 7000);
+
+  try {
+    var incomingKey = new URLSearchParams(location.search).get('key');
+    if (incomingKey) localStorage.setItem(keyStore, incomingKey);
+  } catch (err) {
+    // 隐私模式禁用 localStorage 时，仍会按地址里的 key 正常跳转。
+  }
 
   function usableEntry(entry) {
     try {
@@ -66,7 +74,11 @@
       if (u.protocol !== 'https:') return null;
       if (!/^[a-z0-9-]+\.trycloudflare\.com$/i.test(u.hostname)) return null;
       u.pathname = '/';
-      u.search = location.search || '';
+      var params = new URLSearchParams(location.search);
+      if (!params.get('key')) {
+        try { params.set('key', localStorage.getItem(keyStore) || ''); } catch (err) { /* 忽略私有模式 */ }
+      }
+      u.search = params.toString();
       u.hash = location.hash || '';
       return u.href;
     } catch (err) {
