@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>明明很累，却睡不着：把身心的开关找回来 · 知止</title>
+<style id="app-style">/* ─────────────────────────────────────────────────────────────
+   知止 · 研学工坊
+   新中式极简杂志风 · 单文件、零外部依赖
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --paper: #ffffff;
+  --paper-2: #ffffff;
+  --paper-3: #f7f7f5;
+  --ink: #2c2a27;
+  --ink-2: #575047;
+  --ink-3: #877e70;
+  --line: #ddd3c2;
+  --line-soft: #e8dfd0;
+  --line-strong: #c9bca7;
+  --green: #3a5a40;
+  --green-deep: #2c4432;
+  --green-soft: #e9efe6;
+  --clay: #a45a3d;
+  --clay-deep: #864631;
+  --clay-soft: #f3e5d9;
+  --blue: #eef2f3;
+  --blue-line: #d7e1e5;
+  --blue-ink: #365361;
+  --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ease: cubic-bezier(.22, .8, .24, 1);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.8;
+  background-color: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.modal-open { overflow: hidden; }
+
+h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
+h1, h2, h3, h4 { font-weight: 500; }
+a { color: var(--green); }
+button, textarea { font: inherit; color: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+
+::selection { background: #d5e0cf; color: #1f2e22; }
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.shell {
+  width: 100%;
+  max-width: 1128px;
+  margin: 0 auto;
+  padding-left: 28px;
+  padding-right: 28px;
+}
+
+/* ── 品牌 ─────────────────────────────────────────────── */
+
+.brand {
+  display: inline-flex; align-items: center; gap: 11px;
+  color: var(--ink); text-decoration: none;
+  flex: none;
+}
+
+.brand-seal {
+  display: grid; place-items: center;
+  width: 38px; height: 38px;
+  border-radius: 2px;
+  background: var(--clay);
+  color: #fbf5e8;
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.05;
+  letter-spacing: .05em;
+  writing-mode: vertical-rl;
+  box-shadow: inset 0 0 0 1px rgba(255, 246, 232, .22);
+}
+
+.brand-text { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.brand-name { font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: .07em; }
+.brand-sub { font-size: 11px; letter-spacing: .2em; color: var(--ink-3); }
+
+/* ── 首页页头 ─────────────────────────────────────────── */
+
+.site-header { border-bottom: 1px solid rgba(106, 90, 67, .16); }
+
+.site-header-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  min-height: 78px;
+}
+
+.site-header-right { display: flex; align-items: center; gap: 26px; }
+
+.header-note {
+  font-size: 11.5px; letter-spacing: .12em; color: var(--ink-3);
+}
+
+.quiet-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 0;
+  border: 0; background: none; cursor: pointer;
+  color: var(--ink-2);
+  font-size: 13px; letter-spacing: .03em;
+  border-bottom: 1px solid rgba(80, 70, 55, .28);
+  transition: color .2s, border-color .2s;
+}
+.quiet-btn:hover { color: var(--green); border-bottom-color: var(--green); }
+
+.count-pill {
+  display: inline-grid; place-items: center;
+  min-width: 19px; height: 19px; padding: 0 5px;
+  border-radius: 99px;
+  background: rgba(58, 90, 64, .1);
+  color: var(--green);
+  font-size: 11px; font-variant-numeric: tabular-nums; line-height: 1;
+}
+
+/* ── 首页 hero ───────────────────────────────────────── */
+
+.home-main { padding-bottom: 8px; }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 244px;
+  gap: 70px;
+  align-items: center;
+  padding: 90px 0 76px;
+}
+
+.eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  color: var(--green);
+  font-size: 11.5px; font-weight: 600;
+  letter-spacing: .22em;
+  line-height: 1.7;
+}
+.eyebrow::before { content: ""; width: 30px; height: 1px; background: var(--green); }
+.eyebrow em { font-style: normal; color: var(--ink-3); letter-spacing: .1em; font-weight: 400; }
+
+.hero h1 {
+  margin-top: 28px;
+  font-family: var(--serif);
+  font-size: clamp(48px, 6.6vw, 86px);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.hero h1 span { color: var(--green); }
+
+.hero-lead {
+  max-width: 580px;
+  margin-top: 28px;
+  color: var(--ink-2);
+  font-size: 16.5px;
+  line-height: 1.95;
+}
+
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: 10px 24px;
+  margin-top: 34px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+.hero-meta span { display: inline-flex; align-items: center; gap: 9px; }
+.hero-meta span::before {
+  content: ""; width: 4px; height: 4px; border-radius: 50%;
+  background: var(--clay); flex: none;
+}
+
+.hero-versos {
+  position: relative;
+  justify-self: end;
+  width: 236px;
+  min-height: 364px;
+  padding: 26px 22px 22px;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(180deg, rgba(255, 253, 248, .65), rgba(255, 253, 248, .2));
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  gap: 14px;
+}
+.hero-versos::before {
+  content: ""; position: absolute; inset: 7px;
+  border: 1px solid rgba(201, 188, 167, .35); pointer-events: none;
+}
+.verso-cap {
+  font-size: 10.5px; letter-spacing: .26em; color: var(--ink-3);
+  padding: 4px 9px; border-bottom: 1px solid var(--line-strong);
+}
+.verso-lines {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--serif);
+  font-size: 21px;
+  letter-spacing: .2em;
+  line-height: 2.05;
+  height: 214px;
+  color: var(--ink-2);
+}
+.verso-source { font-size: 11.5px; letter-spacing: .14em; color: var(--ink-3); }
+.verso-seal {
+  position: absolute; top: 20px; right: 20px;
+  display: grid; place-items: center;
+  width: 27px; height: 27px;
+  border: 1px solid var(--clay); border-radius: 50%;
+  color: var(--clay); font-family: var(--serif); font-size: 13px;
+  background: rgba(255, 255, 255, .78);
+}
+
+/* ── 研学工作区 ───────────────────────────────────────── */
+
+.workspace { position: relative; margin-bottom: 62px; }
+.workspace::before {
+  content: ""; position: absolute; top: -22px; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, var(--line-strong), rgba(201, 188, 167, .25) 72%, transparent);
+}
+
+.studio {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 248, .62);
+  box-shadow: 0 36px 80px -62px rgba(70, 50, 28, .5);
+}
+
+.studio-section { padding: 34px 38px 32px; border-bottom: 1px solid var(--line-soft); }
+.studio-section:last-of-type { border-bottom: 0; }
+
+.step-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; }
+.step-num {
+  flex: none;
+  font-family: var(--serif); font-size: 13px; color: var(--clay);
+  letter-spacing: .04em; padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+}
+.step-title {
+  font-family: var(--serif); font-size: 26px; line-height: 1.45;
+  letter-spacing: .015em; font-weight: 500;
+}
+.step-note {
+  margin-left: auto; flex: none; padding-bottom: 3px;
+  color: var(--ink-3); font-size: 12px; letter-spacing: .02em; white-space: nowrap;
+}
+
+/* 主题输入 */
+
+.topic-field { position: relative; }
+
+#topicInput {
+  display: block;
+  width: 100%;
+  min-height: 96px;
+  max-height: 260px;
+  padding: 19px 22px 30px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: rgba(255, 253, 248, .72);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 25px;
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+  overflow-y: auto;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+#topicInput::placeholder { color: #a39a8c; font-size: 21px; opacity: 1; }
+#topicInput:focus {
+  border-color: var(--green);
+  background: var(--paper-2);
+  box-shadow: 0 0 0 3px rgba(58, 90, 64, .08);
+}
+#topicInput:disabled { opacity: .55; cursor: not-allowed; }
+
+.topic-count {
+  position: absolute; right: 15px; bottom: 11px;
+  color: var(--ink-3); font-size: 11px; line-height: 1;
+  font-variant-numeric: tabular-nums; letter-spacing: .02em;
+  pointer-events: none;
+}
+
+.topic-hint { margin-top: 12px; color: var(--ink-3); font-size: 12.5px; line-height: 1.8; }
+
+.samples {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-top: 16px;
+}
+.samples-label { color: var(--ink-3); font-size: 12px; margin-right: 3px; }
+
+.sample-chip {
+  appearance: none;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12.5px; line-height: 1.5;
+  padding: 5px 13px;
+  cursor: pointer;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.sample-chip:hover { color: var(--green); border-color: var(--green); background: rgba(58, 90, 64, .05); }
+
+/* 主笔卡片 */
+
+.model-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+.model-card {
+  appearance: none;
+  width: 100%;
+  padding: 20px 22px 17px;
+  display: block;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: rgba(255, 253, 248, .45);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color .2s, box-shadow .2s, background .2s, transform .2s;
+}
+.model-card:hover:not(:disabled) { border-color: var(--ink-3); background: var(--paper-2); }
+.model-card.is-selected {
+  border-color: var(--green);
+  background: var(--paper-2);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+.model-card:disabled { opacity: .52; cursor: not-allowed; }
+
+.model-top { display: flex; align-items: center; gap: 10px; }
+.model-mark {
+  display: grid; place-items: center;
+  width: 28px; height: 28px;
+  border: 1px solid var(--line-strong); border-radius: 50%;
+  font-family: var(--serif); font-size: 14px; color: var(--ink-2); line-height: 1;
+}
+.model-family { color: var(--ink-2); font-size: 13.5px; font-weight: 600; letter-spacing: .05em; }
+.model-check {
+  position: relative;
+  margin-left: auto;
+  width: 19px; height: 19px;
+  border: 1px solid var(--line-strong); border-radius: 50%;
+  flex: none;
+}
+.model-card.is-selected .model-check { background: var(--green); border-color: var(--green); }
+.model-card.is-selected .model-check::after {
+  content: ""; position: absolute; left: 6px; top: 3px;
+  width: 5px; height: 9px;
+  border: solid #fff; border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.model-version {
+  display: block; margin-top: 15px;
+  font-family: var(--serif); font-size: 30px; font-weight: 500;
+  line-height: 1.25; letter-spacing: -.01em;
+}
+.model-summary { display: block; margin-top: 6px; color: var(--ink-2); font-size: 13.5px; line-height: 1.75; }
+
+.model-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  margin-top: 15px; padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+.model-id {
+  font-family: var(--mono); font-size: 10.5px; color: var(--ink-3);
+  background: rgba(44, 42, 39, .045); padding: 2px 6px; border-radius: 2px;
+}
+.model-point { color: var(--ink-3); font-size: 11px; line-height: 1.6; }
+.model-state {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+  color: var(--ink-3); font-size: 11.5px; white-space: nowrap;
+}
+.model-state::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+.model-card:disabled .model-state::before { background: var(--clay); }
+
+.loading-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+/* 提示词 */
+
+#promptInput {
+  display: block;
+  width: 100%;
+  min-height: 310px;
+  max-height: 640px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fbfbf9;
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.82;
+  resize: vertical;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+#promptInput:focus {
+  border-color: var(--green);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(58, 90, 64, .07);
+}
+
+.prompt-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  margin-top: 11px;
+}
+.prompt-facts { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ink-3); font-size: 12px; }
+.prompt-facts .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--line-strong); }
+.prompt-count { font-variant-numeric: tabular-nums; }
+
+.text-btn {
+  appearance: none; padding: 2px 0;
+  border: 0; border-bottom: 1px solid rgba(58, 90, 64, .4);
+  background: none; color: var(--green);
+  font-size: 12.5px; line-height: 1.7; cursor: pointer;
+  transition: color .2s, border-color .2s, opacity .2s;
+}
+.text-btn:hover:not(:disabled) { color: var(--green-deep); border-bottom-color: var(--green-deep); }
+.text-btn:disabled { opacity: .4; cursor: default; }
+
+/* 开始 */
+
+.start-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 28px 38px 32px;
+  border-top: 1px solid var(--line-soft);
+  background: linear-gradient(180deg, rgba(58, 90, 64, .04), rgba(58, 90, 64, 0));
+}
+.start-title { font-family: var(--serif); font-size: 19px; line-height: 1.5; }
+.start-hint { margin-top: 4px; color: var(--ink-3); font-size: 12px; line-height: 1.75; }
+
+.start-btn {
+  appearance: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 16px;
+  flex: none;
+  min-height: 56px; padding: 0 25px;
+  border: 0; border-radius: 3px;
+  background: var(--green); color: #fbf6ea;
+  font-family: var(--serif); font-size: 18px; letter-spacing: .04em;
+  text-decoration: none; cursor: pointer;
+  transition: background .2s, transform .2s, opacity .2s;
+}
+.start-btn:hover:not(:disabled) { background: var(--green-deep); transform: translateY(-1px); }
+.start-btn:active:not(:disabled) { transform: translateY(0); }
+.start-btn:disabled { opacity: .42; cursor: not-allowed; transform: none; }
+.start-btn svg { flex: none; }
+
+.form-msg {
+  margin: 0 38px 26px; padding: 10px 14px;
+  border-left: 2px solid var(--clay);
+  background: rgba(164, 90, 61, .07);
+  color: var(--clay-deep); font-size: 13px; line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.boot-banner {
+  margin: 0; padding: 14px 38px;
+  background: var(--clay-soft);
+  border-bottom: 1px solid rgba(164, 90, 61, .25);
+  color: var(--clay-deep);
+  font-size: 13px; line-height: 1.85;
+}
+.boot-banner strong { font-weight: 600; margin-right: 8px; }
+.boot-banner code { font-family: var(--mono); font-size: 12px; padding: 1px 5px; border: 1px solid rgba(164, 90, 61, .25); border-radius: 2px; background: rgba(255, 253, 248, .55); }
+.boot-banner span { display: block; margin-top: 2px; }
+
+/* 页脚 */
+
+.site-footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px;
+  padding-top: 24px; padding-bottom: 40px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-3); font-size: 12px; line-height: 1.8;
+}
+.site-footer strong { font-family: var(--serif); font-weight: 500; color: var(--ink-2); letter-spacing: .05em; }
+
+/* ── 往期研究侧栏 ─────────────────────────────────────── */
+
+.overlay {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; justify-content: flex-end;
+  background: rgba(34, 29, 22, .35);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+.history-panel {
+  display: flex; flex-direction: column;
+  width: min(452px, 100%);
+  height: 100%;
+  padding: 26px 24px 30px;
+  background: #ffffff;
+  box-shadow: -30px 0 70px -45px rgba(20, 15, 10, .6);
+  animation: slide-in .28s var(--ease);
+}
+@keyframes slide-in { from { transform: translateX(26px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.history-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 20px;
+  padding-bottom: 18px; border-bottom: 1px solid var(--line);
+}
+.history-title { font-family: var(--serif); font-size: 29px; line-height: 1.4; letter-spacing: .03em; }
+.history-sub { margin-top: 6px; color: var(--ink-3); font-size: 12px; line-height: 1.7; }
+
+.icon-btn {
+  appearance: none; flex: none;
+  width: 36px; height: 36px;
+  display: grid; place-items: center;
+  border: 1px solid var(--line); border-radius: 50%;
+  background: transparent; color: var(--ink-2); cursor: pointer;
+  font-family: var(--serif); font-size: 19px; line-height: 1;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.icon-btn:hover { color: var(--green); border-color: var(--green); background: rgba(58, 90, 64, .05); }
+
+.history-body { flex: 1; overflow-y: auto; padding: 2px 4px 2px 0; }
+.history-empty { padding: 70px 16px; text-align: center; color: var(--ink-3); font-size: 13px; line-height: 1.9; }
+.history-empty strong { display: block; font-family: var(--serif); font-size: 21px; color: var(--ink-2); font-weight: 500; margin-bottom: 10px; }
+
+.history-item { display: flex; align-items: flex-start; gap: 10px; padding: 16px 0; border-bottom: 1px solid var(--line-soft); }
+.history-link { flex: 1; min-width: 0; color: inherit; text-decoration: none; }
+.history-link:hover .history-topic { color: var(--green); }
+.history-topic {
+  font-family: var(--serif); font-size: 19px; line-height: 1.55;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  transition: color .2s;
+}
+.history-title-line { margin-top: 4px; color: var(--ink-2); font-size: 12.5px; line-height: 1.7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.history-title-line.is-error { color: var(--clay); }
+.history-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; margin-top: 8px; color: var(--ink-3); font-size: 11px; line-height: 1.6; }
+.history-model { padding: 1px 6px; border: 1px solid var(--line); border-radius: 2px; color: var(--green); }
+.history-status { color: var(--clay); }
+.history-status.is-done { color: var(--green); }
+.history-del {
+  appearance: none; flex: none; padding: 5px 2px;
+  border: 0; background: none; color: var(--ink-3);
+  font-size: 11px; cursor: pointer; line-height: 1.5;
+  opacity: .7; transition: color .2s, opacity .2s;
+}
+.history-del:hover { color: var(--clay); opacity: 1; }
+
+/* ── Toast ────────────────────────────────────────────── */
+
+.toast {
+  position: fixed; left: 50%; bottom: 30px; z-index: 200;
+  max-width: calc(100vw - 32px);
+  padding: 11px 18px;
+  background: #2d2a25; color: #fbf6ea;
+  border-radius: 2px;
+  font-size: 13px; line-height: 1.6;
+  text-align: center;
+  opacity: 0; pointer-events: none;
+  transform: translate(-50%, 10px);
+  transition: opacity .25s, transform .25s;
+}
+.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+/* ── 结果页 · 吸顶导航 ───────────────────────────────── */
+
+.result-top {
+  position: sticky; top: 0; z-index: 50;
+  border-bottom: 1px solid rgba(106, 90, 67, .18);
+  background: rgba(255, 255, 255, .94);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+}
+
+.rt-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  min-height: 56px;
+  max-width: 1180px; margin: 0 auto; padding: 8px 28px;
+}
+.result-top .brand { gap: 9px; }
+.result-top .brand-seal { width: 31px; height: 31px; font-size: 12px; }
+.result-top .brand-name { font-size: 19px; }
+.result-top .brand-sub { display: inline; font-size: 10px; }
+
+.rt-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 3px; }
+.rt-btn {
+  appearance: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 32px; padding: 5px 10px;
+  border: 1px solid transparent; border-radius: 2px;
+  background: transparent; color: var(--ink-2);
+  font-size: 12.5px; line-height: 1.5; text-decoration: none;
+  cursor: pointer; white-space: nowrap;
+  transition: color .2s, background .2s, border-color .2s;
+}
+.rt-btn:hover { color: var(--green); background: rgba(58, 90, 64, .08); }
+.rt-btn-strong { color: var(--green); font-weight: 600; }
+.rt-btn-new { border-color: var(--line-strong); background: rgba(255, 253, 248, .5); }
+.rt-btn-new:hover { border-color: var(--green); }
+
+.thread-nav { border-top: 1px solid rgba(106, 90, 67, .1); }
+.thread-nav-inner {
+  display: flex; align-items: center; gap: 3px;
+  max-width: 1180px; margin: 0 auto; padding: 0 28px;
+  min-height: 43px;
+  overflow-x: auto; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.thread-nav-inner::-webkit-scrollbar { display: none; }
+.tnav-label { flex: none; margin-right: 6px; color: var(--ink-3); font-size: 10.5px; letter-spacing: .18em; }
+.tnav-link {
+  flex: none;
+  display: inline-flex; align-items: baseline; gap: 7px;
+  padding: 9px 11px 8px;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-2); font-size: 12.5px; line-height: 1.6; text-decoration: none;
+  white-space: nowrap;
+  transition: color .2s, border-color .2s;
+}
+.tnav-link:hover { color: var(--green); }
+.tnav-link .tnav-num { font-family: var(--serif); font-size: 10.5px; color: var(--clay); letter-spacing: .04em; }
+.tnav-link.is-active { color: var(--green); border-bottom-color: var(--green); font-weight: 600; }
+
+/* ── 结果页 · 文章 ───────────────────────────────────── */
+
+.result-stage {
+  max-width: 1080px; margin: 0 auto;
+  padding: 0 28px 92px;
+}
+.article { max-width: 920px; margin: 0 auto; }
+
+.article-head { padding: 68px 0 46px; }
+.kicker {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
+  color: var(--green); font-size: 11.5px; letter-spacing: .18em; line-height: 1.7;
+}
+.kicker .kicker-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--clay); }
+.kicker .kicker-light { color: var(--ink-3); letter-spacing: .08em; }
+
+.article-head h1 {
+  margin-top: 22px;
+  font-family: var(--serif);
+  font-size: clamp(40px, 5.3vw, 61px);
+  font-weight: 500; line-height: 1.28; letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.article-subtitle {
+  margin-top: 18px;
+  font-family: var(--serif);
+  font-size: clamp(19px, 2.2vw, 24px);
+  line-height: 1.7; color: var(--ink-2);
+}
+
+.article-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 9px 14px;
+  margin-top: 28px; padding-top: 17px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-3); font-size: 12px; line-height: 1.7;
+}
+.meta-model {
+  display: inline-flex; align-items: baseline; gap: 6px;
+  padding: 2px 9px;
+  border: 1px solid var(--line-strong); border-radius: 2px;
+  background: rgba(58, 90, 64, .04);
+  color: var(--green); font-size: 11.5px; letter-spacing: .02em;
+}
+.meta-model em { font-style: normal; color: var(--ink-3); }
+.meta-counts { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; }
+.meta-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--line-strong); }
+
+.anchor-block {
+  display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 16px;
+  margin-top: 32px;
+}
+.anchor-label {
+  align-self: start;
+  padding-top: 7px;
+  border-top: 1px solid var(--clay);
+  color: var(--clay); font-size: 11.5px; letter-spacing: .15em; line-height: 1.6;
+}
+.anchor-text { font-family: var(--serif); font-size: 20px; line-height: 1.9; color: var(--ink); }
+
+.editor-note {
+  margin: 0 0 34px; padding: 17px 22px 18px;
+  border: 1px solid #e5cfbd; border-left: 3px solid var(--clay);
+  background: #fbf1e8;
+  color: var(--ink-2); font-size: 13.5px; line-height: 1.85;
+}
+.editor-note-title { color: var(--clay-deep); font-family: var(--serif); font-size: 15px; letter-spacing: .06em; }
+.editor-note-lead { margin-top: 3px; }
+.editor-note-list { margin: 6px 0 0; padding-left: 1.25em; }
+.editor-note-list li + li { margin-top: 2px; }
+
+/* 通用小节头 */
+
+.section-head {
+  display: flex; align-items: baseline; gap: 14px;
+  margin: 0 0 26px; padding-top: 30px;
+  border-top: 1px solid var(--line-strong);
+}
+.sec-tag {
+  flex: none; color: var(--clay);
+  font-family: var(--serif); font-size: 12.5px; letter-spacing: .12em; line-height: 1.7;
+}
+.section-head h2 {
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(25px, 3vw, 32px); line-height: 1.42; letter-spacing: .015em;
+}
+.sec-note { margin-left: auto; align-self: center; color: var(--ink-3); font-size: 12px; line-height: 1.7; }
+
+/* 全景导图 */
+
+.overview { scroll-margin-top: 122px; }
+.mindmap { padding-top: 4px; }
+.mindmap-center {
+  position: relative;
+  max-width: 790px; margin: 0 auto;
+  padding: 23px 30px 25px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 253, 248, .56);
+  text-align: center;
+}
+.mindmap-center::before {
+  content: ""; position: absolute; left: 50%; bottom: -27px;
+  width: 1px; height: 27px; background: var(--line-strong);
+}
+.mm-cap { display: inline-block; margin-bottom: 10px; color: var(--clay); font-size: 10.5px; letter-spacing: .22em; }
+.mindmap-center p {
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(22px, 2.8vw, 29px); line-height: 1.68; text-wrap: balance;
+}
+
+.mindmap-grid {
+  position: relative;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(188px, 1fr)); gap: 14px;
+  margin-top: 41px;
+}
+.mindmap-grid::before {
+  content: ""; position: absolute; top: -15px; left: 9%; right: 9%;
+  height: 1px; background: var(--line-strong);
+}
+.mm-node {
+  position: relative;
+  display: flex; flex-direction: column; gap: 7px;
+  min-height: 176px;
+  padding: 18px 18px 15px;
+  border: 1px solid var(--line);
+  background: rgba(255, 253, 248, .44);
+  color: var(--ink); text-decoration: none;
+  transition: border-color .2s, background .2s, transform .2s, box-shadow .2s;
+}
+.mm-node::before {
+  content: ""; position: absolute; top: -16px; left: 34px;
+  width: 1px; height: 15px; background: var(--line-strong);
+}
+.mm-node:hover {
+  border-color: var(--green); background: var(--paper-2);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 32px -27px rgba(30, 40, 25, .5);
+}
+.mm-num { color: var(--clay); font-family: var(--serif); font-size: 11.5px; letter-spacing: .1em; line-height: 1.5; }
+.mm-nav { color: var(--green); font-size: 11.5px; font-weight: 600; letter-spacing: .08em; line-height: 1.6; }
+.mm-title { flex: 1; font-family: var(--serif); font-size: 19px; font-weight: 500; line-height: 1.55; }
+.mm-go { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-3); font-size: 11.5px; line-height: 1.5; }
+.mm-go::after { content: "→"; transition: transform .2s; }
+.mm-node:hover .mm-go::after { transform: translateX(3px); }
+.map-hint { margin-top: 16px; color: var(--ink-3); font-size: 12px; text-align: center; line-height: 1.8; }
+
+/* 主线 */
+
+.thread {
+  position: relative;
+  margin-top: 40px; padding-top: 30px;
+  border-top: 1px solid var(--line-strong);
+  scroll-margin-top: 122px;
+}
+.thread-head {
+  display: flex; align-items: flex-start; gap: 20px;
+  padding-bottom: 22px;
+}
+.thread-index {
+  flex: none; width: 53px; padding-top: 8px;
+  color: var(--clay); font-family: var(--serif);
+  font-size: 13.5px; line-height: 1.6; letter-spacing: .07em;
+}
+.thread-heading { flex: 1; min-width: 0; }
+.thread-eyebrow { display: block; margin-bottom: 9px; color: var(--green); font-size: 11.5px; font-weight: 600; letter-spacing: .1em; }
+.thread-title {
+  display: block;
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(29px, 3.6vw, 38px); line-height: 1.42; letter-spacing: .01em;
+  text-wrap: balance;
+}
+.thread-lead { display: block; margin-top: 9px; color: var(--ink-2); font-size: 15px; line-height: 1.8; }
+
+.thread-toggle-btn {
+  appearance: none; flex: none;
+  display: grid; place-items: center;
+  width: 35px; height: 35px; margin-top: 3px;
+  border: 1px solid var(--line); border-radius: 50%;
+  background: transparent; color: var(--ink-3);
+  cursor: pointer;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.thread-toggle-btn:hover { border-color: var(--green); color: var(--green); background: rgba(58, 90, 64, .05); }
+.thread-toggle-btn svg { width: 12px; height: 8px; transition: transform .25s; }
+.thread-toggle-btn[aria-expanded="false"] svg { transform: rotate(-90deg); }
+.thread.is-collapsed .thread-body { display: none; }
+.thread-body { padding-left: 73px; padding-bottom: 18px; }
+
+.block + .block { margin-top: 30px; }
+.block-label {
+  display: flex; align-items: center; gap: 9px;
+  margin-bottom: 15px;
+  color: var(--green);
+  font-size: 12px; font-weight: 600; letter-spacing: .08em; line-height: 1.6;
+}
+.label-num {
+  display: inline-grid; place-items: center;
+  min-width: 26px; height: 18px; padding: 0 5px;
+  border: 1px solid rgba(58, 90, 64, .35); border-radius: 99px;
+  font-family: var(--serif); font-size: 10px; font-weight: 400; letter-spacing: .02em; line-height: 1;
+}
+.block-label small { margin-left: auto; color: var(--ink-3); font-size: 11px; font-weight: 400; letter-spacing: .02em; }
+
+.prose { color: var(--ink); font-size: 16px; line-height: 1.9; }
+.prose p + p { margin-top: 12px; }
+
+/* 1 · 相关逻辑 */
+
+.logic-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; }
+.logic-step {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 6px 15px 6px 7px;
+  border: 1px solid var(--line); border-radius: 99px;
+  background: rgba(255, 253, 248, .55);
+  color: var(--ink);
+  font-size: 13.5px; line-height: 1.6;
+}
+.lf-num {
+  flex: none; display: grid; place-items: center;
+  width: 21px; height: 21px; border-radius: 50%;
+  background: rgba(58, 90, 64, .1); color: var(--green);
+  font-family: var(--serif); font-size: 10.5px; line-height: 1;
+}
+.logic-arrow { color: var(--clay); font-family: var(--serif); font-size: 16px; line-height: 1; opacity: .72; padding: 0 2px; }
+
+/* 2 · 中医底层 */
+
+.tcm-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.tcm-note {
+  padding: 16px 18px 17px;
+  border: 1px solid rgba(58, 90, 64, .16);
+  border-radius: 3px;
+  background: rgba(58, 90, 64, .055);
+}
+.tcm-tag { display: inline-block; margin-bottom: 7px; color: var(--green); font-size: 11px; font-weight: 600; letter-spacing: .1em; }
+.tcm-note p { color: var(--ink-2); font-size: 14px; line-height: 1.88; }
+
+/* 3 · 古籍原典 */
+
+.classics { display: flex; flex-direction: column; gap: 16px; }
+.classic {
+  padding: 21px 25px 23px;
+  border-left: 2px solid var(--clay);
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, #fdfcf9, #ffffff);
+}
+.classic-head { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 12px; }
+.classic-seal {
+  padding: 1px 6px;
+  border-radius: 2px; background: var(--clay); color: #fcf6ea;
+  font-size: 10px; line-height: 1.7; letter-spacing: .1em;
+}
+.classic-source { font-family: var(--serif); font-size: 14px; color: var(--ink-2); letter-spacing: .02em; }
+.classic blockquote {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(18px, 1.9vw, 20.5px);
+  line-height: 1.95; letter-spacing: .02em;
+  text-align: justify;
+}
+.classic-note { margin-top: 17px; padding-top: 13px; border-top: 1px dashed rgba(164, 90, 61, .35); }
+.classic-note-label { display: block; margin-bottom: 6px; color: var(--clay); font-size: 10.5px; letter-spacing: .12em; }
+.classic-note p { color: var(--ink-2); font-size: 14px; line-height: 1.9; }
+
+/* 4 · 现代医学互证 */
+
+.block-modern {
+  padding: 23px 25px 10px;
+  border: 1px solid var(--blue-line);
+  border-radius: 3px;
+  background: var(--blue);
+}
+.block-modern .block-label { color: var(--blue-ink); }
+.block-modern .label-num { border-color: rgba(54, 83, 97, .35); color: var(--blue-ink); }
+.block-modern .block-label small { color: #6d818a; }
+.modern-item { padding: 17px 0 18px; border-top: 1px solid rgba(54, 83, 97, .14); }
+.modern-item:first-child { border-top: 0; padding-top: 0; }
+.modern-claim { display: flex; gap: 10px; color: #27424e; font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 1.55; }
+.modern-index { flex: none; padding-top: 5px; color: #71909d; font-family: var(--serif); font-size: 11px; line-height: 1.5; letter-spacing: .04em; }
+.modern-detail { margin-top: 7px; padding-left: 25px; color: #405862; font-size: 14px; line-height: 1.88; }
+.modern-source {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 11px;
+  margin-top: 11px; padding-left: 25px;
+  color: #5e737e; font-size: 12px; line-height: 1.7;
+}
+.modern-source-label {
+  padding: 0 5px; border: 1px solid rgba(54, 83, 97, .24); border-radius: 2px;
+  font-size: 10px; letter-spacing: .08em; color: #597583;
+}
+.modern-source a {
+  margin-left: auto; color: #365361; text-decoration: none;
+  border-bottom: 1px solid rgba(54, 83, 97, .35); white-space: nowrap;
+}
+.modern-source a:hover { color: #223f4c; border-bottom-color: #223f4c; }
+
+/* 5 · 日常体感自检 */
+
+.table-frame { border: 1px solid var(--line); border-radius: 3px; overflow-x: auto; }
+.check-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.check-table th {
+  padding: 11px 15px; text-align: left;
+  border-bottom: 1px solid var(--line);
+  background: rgba(58, 90, 64, .06);
+  color: var(--green); font-size: 11px; font-weight: 600; letter-spacing: .1em; line-height: 1.6;
+}
+.check-table td { padding: 13px 15px; vertical-align: top; border-bottom: 1px solid var(--line-soft); line-height: 1.8; }
+.check-table tbody tr:last-child td { border-bottom: 0; }
+.check-table tbody tr:nth-child(even) { background: rgba(58, 90, 64, .032); }
+.check-table td.sign { color: var(--ink); font-weight: 500; }
+.check-table td.meaning { color: var(--ink-2); }
+.check-table td.note { color: var(--ink-3); font-size: 13px; }
+.block-check .block-label small { letter-spacing: 0; }
+
+/* 6 · 落地调养建议 */
+
+.sugg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.sugg-item {
+  padding: 17px 19px 19px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: rgba(255, 253, 248, .5);
+}
+.sugg-top { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; }
+.sugg-tag {
+  flex: none;
+  padding: 1px 8px;
+  border: 1px solid rgba(58, 90, 64, .3); border-radius: 2px;
+  background: rgba(58, 90, 64, .06); color: var(--green);
+  font-size: 10.5px; letter-spacing: .1em; line-height: 1.8;
+}
+.sugg-tag[data-tag="食养"] { border-color: rgba(164, 90, 61, .35); background: rgba(164, 90, 61, .07); color: var(--clay); }
+.sugg-tag[data-tag="动作"], .sugg-tag[data-tag="呼吸"] { border-color: rgba(54, 83, 97, .28); background: rgba(54, 83, 97, .06); color: var(--blue-ink); }
+.sugg-title { font-family: var(--serif); font-size: 19px; font-weight: 500; line-height: 1.55; color: var(--ink); }
+.sugg-text { margin-top: 6px; color: var(--ink-2); font-size: 14px; line-height: 1.88; }
+.block-suggest .block-label small { letter-spacing: 0; }
+
+/* 7 · 关键词 */
+
+.keyword-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.keyword {
+  padding: 13px 15px 14px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: rgba(58, 90, 64, .032);
+}
+.keyword-term { display: block; margin-bottom: 4px; color: var(--green); font-family: var(--serif); font-size: 17px; font-weight: 600; line-height: 1.5; }
+.keyword p { color: var(--ink-2); font-size: 13px; line-height: 1.85; }
+
+.thread-back {
+  display: inline-block; margin-top: 24px;
+  color: var(--ink-3); font-size: 11.5px; line-height: 1.7; text-decoration: none;
+  border-bottom: 1px solid rgba(135, 126, 112, .35);
+  transition: color .2s, border-color .2s;
+}
+.thread-back:hover { color: var(--green); border-bottom-color: var(--green); }
+
+/* 宏观时空 */
+
+.macro-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.macro-grid.single { grid-template-columns: minmax(0, 1fr); }
+.macro-card {
+  padding: 22px 23px 21px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: rgba(255, 253, 248, .46);
+}
+.macro-card.macro-sanyuan { border-color: rgba(164, 90, 61, .3); background: rgba(164, 90, 61, .035); }
+.macro-kicker { margin-bottom: 11px; color: var(--clay); font-size: 10.5px; letter-spacing: .16em; line-height: 1.7; }
+.macro-card h3 { margin-bottom: 11px; font-family: var(--serif); font-size: 22px; line-height: 1.55; }
+.macro-card p { color: var(--ink-2); font-size: 14px; line-height: 1.9; }
+.macro-badge {
+  display: inline-block; margin-bottom: 11px; padding: 1px 7px;
+  border: 1px solid rgba(164, 90, 61, .35); border-radius: 2px;
+  background: rgba(164, 90, 61, .06);
+  color: var(--clay); font-size: 10px; line-height: 1.8; letter-spacing: .04em;
+}
+.macro-desens { margin-top: 15px; padding-top: 13px; border-top: 1px dashed rgba(164, 90, 61, .35); }
+.macro-desens-label { display: block; margin-bottom: 4px; color: var(--green); font-size: 10.5px; letter-spacing: .1em; }
+.macro-note { margin-top: 13px; color: var(--ink-3); font-size: 11.5px; line-height: 1.8; }
+.macro-skip { margin-top: 12px; color: var(--ink-3); font-size: 11.5px; line-height: 1.85; }
+.macro-empty {
+  padding: 20px 23px;
+  border: 1px dashed var(--line-strong);
+  background: rgba(255, 253, 248, .3);
+  color: var(--ink-2); font-size: 14px; line-height: 1.9;
+}
+
+/* 认知误区 */
+
+.myths-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.myth-card {
+  position: relative;
+  padding: 29px 23px 21px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: rgba(255, 253, 248, .46);
+}
+.myth-badge {
+  position: absolute; top: 0; right: 0;
+  padding: 4px 11px 5px;
+  border-radius: 0 2px 0 8px;
+  background: var(--clay); color: #fffaf0;
+  font-size: 10.5px; line-height: 1.7; letter-spacing: .1em;
+}
+.myth-badge.counter { background: var(--green); }
+.myth-said { padding-right: 8px; font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 1.55; color: var(--ink); }
+.myth-truth-tag { display: flex; align-items: center; gap: 8px; margin-top: 16px; color: var(--green); font-size: 10.5px; letter-spacing: .12em; }
+.myth-truth-tag::before { content: ""; width: 14px; height: 1px; background: var(--green); }
+.myth-truth { margin-top: 6px; color: var(--ink); font-size: 14.5px; line-height: 1.88; }
+.myth-why { margin-top: 9px; color: var(--ink-2); font-size: 13px; line-height: 1.88; }
+.myth-scene { margin-top: 13px; padding-top: 10px; border-top: 1px dashed var(--line); color: var(--ink-3); font-size: 12px; line-height: 1.8; }
+.myth-scene span { margin-right: 5px; color: var(--clay); }
+
+/* 参考资料 */
+
+.source-list { list-style: none; margin: 0; padding: 0; counter-reset: src; }
+.source-item {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 2px 8px;
+  padding: 13px 0; border-bottom: 1px solid var(--line-soft);
+  counter-increment: src;
+}
+.source-item::before {
+  content: "[" counter(src, decimal-leading-zero) "]";
+  grid-column: 1; padding-top: 2px;
+  color: var(--clay); font-family: var(--serif); font-size: 10.5px; letter-spacing: .02em;
+}
+.source-body { grid-column: 2; min-width: 0; }
+.source-title { color: var(--ink); font-size: 14px; font-weight: 500; line-height: 1.75; }
+.source-pub { margin-top: 2px; color: var(--ink-3); font-size: 12px; line-height: 1.7; }
+.source-link {
+  grid-column: 3; align-self: start; padding-top: 2px;
+  color: var(--green); font-size: 11.5px; line-height: 1.7;
+  text-decoration: none; border-bottom: 1px solid rgba(58, 90, 64, .35);
+  white-space: nowrap;
+}
+.source-link:hover { color: var(--green-deep); border-bottom-color: var(--green-deep); }
+.sources-note { margin-top: 14px; color: var(--ink-3); font-size: 12px; line-height: 1.8; }
+
+/* 文末 */
+
+.article-footer { margin-top: 50px; padding-top: 28px; border-top: 1px solid var(--line-strong); }
+.disc-label { margin-bottom: 9px; color: var(--clay); font-size: 10.5px; letter-spacing: .16em; }
+.disc-text { font-family: var(--serif); font-size: 19px; line-height: 1.88; color: var(--ink); }
+.ai-note { margin-top: 13px; color: var(--ink-3); font-size: 12px; line-height: 1.8; }
+.signoff {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+  margin-top: 25px; padding-top: 13px; border-top: 1px solid var(--line);
+  color: var(--ink-3); font-size: 11.5px; line-height: 1.7;
+}
+.signoff-seal { color: var(--clay); font-family: var(--serif); letter-spacing: .06em; }
+
+.end-cta { max-width: 920px; margin: 0 auto; padding-top: 36px; }
+.end-cta-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding-top: 24px; border-top: 1px solid var(--line-strong);
+}
+.end-cta p { max-width: 500px; color: var(--ink-2); font-family: var(--serif); font-size: 18px; line-height: 1.85; }
+
+/* ── 研究进行中 / 出错 / 找不到 ─────────────────────── */
+
+.state-wrap { max-width: 780px; margin: 0 auto; padding: 96px 0 110px; }
+.state-panel { position: relative; padding-top: 28px; border-top: 1px solid var(--line-strong); }
+.state-panel.state-error { border-top-color: var(--clay); }
+.state-kicker { color: var(--clay); font-size: 10.5px; letter-spacing: .2em; line-height: 1.8; }
+.state-title {
+  margin-top: 16px;
+  font-family: var(--serif); font-weight: 500;
+  font-size: clamp(35px, 5vw, 53px); line-height: 1.32; letter-spacing: -.01em;
+  text-wrap: balance;
+}
+.state-topic {
+  margin-top: 20px; padding-left: 16px;
+  border-left: 2px solid var(--clay);
+  color: var(--ink); font-family: var(--serif); font-size: clamp(21px, 2.5vw, 27px); line-height: 1.7;
+}
+.state-topic::before { content: "「"; color: var(--ink-3); }
+.state-topic::after { content: "」"; color: var(--ink-3); }
+.state-desc { margin-top: 20px; color: var(--ink-2); font-size: 15px; line-height: 1.95; }
+.state-desc strong { color: var(--ink); font-weight: 500; }
+
+.state-bar { position: relative; height: 2px; margin-top: 32px; overflow: hidden; background: rgba(58, 90, 64, .12); }
+.state-bar::after {
+  content: ""; position: absolute; top: 0; left: 0;
+  width: 33%; height: 100%; background: var(--green);
+  animation: bar-move 2.4s ease-in-out infinite;
+}
+@keyframes bar-move { 0% { left: -40%; } 100% { left: 108%; } }
+
+.state-steps { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 22px 0 0; padding: 0; list-style: none; color: var(--ink-3); font-size: 12px; line-height: 1.8; }
+.state-steps li::before { content: "—"; margin-right: 7px; color: var(--clay); }
+.state-elapsed { margin-top: 22px; color: var(--ink-3); font-size: 12px; line-height: 1.8; font-variant-numeric: tabular-nums; }
+.state-rotate { margin-top: 4px; color: var(--ink-2); font-family: var(--serif); font-size: 17px; line-height: 1.8; }
+.state-tip { margin-top: 18px; color: var(--ink-3); font-size: 12px; line-height: 1.85; }
+.state-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; }
+
+.state-error-box {
+  margin-top: 20px; padding: 14px 17px;
+  border-left: 2px solid var(--clay);
+  background: rgba(164, 90, 61, .07);
+  color: var(--ink-2); font-size: 14px; line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.state-panel.state-error .state-desc { margin-top: 14px; }
+
+.secondary-btn {
+  appearance: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: 0 21px;
+  border: 1px solid var(--line-strong); border-radius: 3px;
+  background: rgba(255, 253, 248, .5);
+  color: var(--ink-2); font-size: 14px; line-height: 1.5; text-decoration: none;
+  cursor: pointer;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.secondary-btn:hover { border-color: var(--green); color: var(--green); background: rgba(58, 90, 64, .05); }
+
+.text-link { color: var(--ink-3); font-size: 12px; line-height: 1.8; text-decoration: none; border-bottom: 1px solid rgba(135, 126, 112, .4); }
+.text-link:hover { color: var(--green); border-bottom-color: var(--green); }
+
+/* ── 导出页 ───────────────────────────────────────────── */
+
+.export-body { background-color: var(--paper); }
+.export-body .result-stage { padding-top: 16px; padding-bottom: 72px; }
+.export-foot { max-width: 920px; margin: 26px auto 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 11px; line-height: 1.8; }
+
+/* ── 响应式 ───────────────────────────────────────────── */
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: minmax(0, 1fr) 210px; gap: 38px; padding: 66px 0 60px; }
+  .hero-versos { width: 210px; min-height: 338px; padding: 22px 18px 18px; }
+  .verso-lines { font-size: 19px; height: 198px; }
+  .thread-body { padding-left: 0; }
+}
+
+@media (max-width: 800px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding: 56px 0 50px; }
+  .hero-versos { display: none; }
+  .hero h1 { font-size: clamp(46px, 10.5vw, 72px); }
+  .tcm-notes { grid-template-columns: minmax(0, 1fr); }
+  .sugg-grid { grid-template-columns: minmax(0, 1fr); }
+  .keyword-grid { grid-template-columns: minmax(0, 1fr); }
+  .macro-grid { grid-template-columns: minmax(0, 1fr); }
+  .myths-grid { grid-template-columns: minmax(0, 1fr); }
+  .step-note { display: none; }
+  .step-head { margin-bottom: 18px; }
+  .studio-section { padding: 28px 26px 26px; }
+  .start-row { padding: 24px 26px 28px; }
+  .form-msg { margin: 0 26px 22px; }
+  .boot-banner { padding: 13px 26px; }
+}
+
+@media (max-width: 640px) {
+  .shell { padding-left: 18px; padding-right: 18px; }
+  .site-header-inner { min-height: 68px; }
+  .header-note { display: none; }
+  .brand-seal { width: 34px; height: 34px; font-size: 13px; }
+  .brand-name { font-size: 20px; }
+  .brand-sub { font-size: 10px; }
+  .hero { padding: 43px 0 38px; }
+  .eyebrow { font-size: 10.5px; letter-spacing: .16em; }
+  .hero h1 { margin-top: 22px; letter-spacing: -.02em; }
+  .hero-lead { margin-top: 22px; font-size: 15.5px; }
+  .hero-meta { margin-top: 26px; gap: 7px 17px; font-size: 11.5px; }
+
+  .studio-section { padding: 23px 17px 23px; }
+  .step-title { font-size: 23px; }
+  .step-num { font-size: 12px; }
+  #topicInput { padding: 15px 15px 28px; font-size: 22px; min-height: 84px; }
+  #topicInput::placeholder { font-size: 18px; }
+  .topic-hint { font-size: 12px; }
+  .samples { gap: 6px 6px; flex-wrap: wrap; }
+  .samples-label { flex-basis: 100%; margin: 2px 0 2px; }
+  .sample-chip { font-size: 12px; padding: 5px 11px; }
+  .model-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .model-card { padding: 17px 17px 14px; }
+  .model-version { font-size: 27px; margin-top: 11px; }
+  .model-meta { margin-top: 11px; padding-top: 10px; }
+  #promptInput { min-height: 270px; font-size: 13px; padding: 14px 14px; }
+  .prompt-foot { align-items: flex-start; }
+  .start-row { flex-direction: column; align-items: stretch; gap: 18px; padding: 21px 17px 24px; }
+  .start-btn { width: 100%; min-height: 54px; }
+  .form-msg { margin: 0 17px 20px; }
+  .boot-banner { padding: 12px 17px; }
+
+  .site-footer { padding-top: 20px; padding-bottom: 30px; flex-direction: column; gap: 4px; }
+
+  .rt-inner { padding: 8px 14px; min-height: 51px; gap: 8px; }
+  .result-top .brand-seal { width: 28px; height: 28px; font-size: 11px; }
+  .result-top .brand-name { font-size: 17px; }
+  .result-top .brand-sub { display: none; }
+  .rt-actions { gap: 1px; }
+  .rt-btn { padding: 5px 7px; font-size: 11.5px; min-height: 30px; }
+  .hide-sm { display: none !important; }
+  .thread-nav-inner { padding: 0 10px; min-height: 41px; }
+  .tnav-label { display: none; }
+  .tnav-link { padding: 9px 9px 8px; font-size: 12px; gap: 5px; }
+
+  .result-stage { padding: 0 18px 66px; }
+  .article-head { padding: 40px 0 34px; }
+  .article-head h1 { margin-top: 17px; line-height: 1.32; }
+  .article-subtitle { margin-top: 13px; font-size: 18.5px; }
+  .article-meta { margin-top: 22px; padding-top: 14px; gap: 7px 10px; font-size: 11.5px; }
+  .anchor-block { grid-template-columns: minmax(0, 1fr); gap: 9px; margin-top: 26px; }
+  .anchor-label { display: inline-block; justify-self: start; padding: 4px 0 0; border-top: 0; border-left: 2px solid var(--clay); padding-left: 9px; }
+  .anchor-text { font-size: 18.5px; line-height: 1.85; }
+
+  .section-head { margin-bottom: 20px; padding-top: 24px; gap: 11px; flex-wrap: wrap; }
+  .sec-tag { font-size: 11px; }
+  .sec-note { display: none; }
+  .mindmap-center { padding: 18px 17px 20px; }
+  .mindmap-center::before { bottom: -21px; height: 21px; }
+  .mindmap-center p { font-size: 21px; line-height: 1.65; }
+  .mindmap-grid { margin-top: 35px; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .mindmap-grid::before { display: none; }
+  .mm-node { min-height: 0; padding: 15px 16px 14px; }
+  .mm-node::before { display: none; }
+  .mm-node { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; row-gap: 2px; }
+  .mm-num { grid-row: 1; grid-column: 1; }
+  .mm-nav { grid-row: 1; grid-column: 2; }
+  .mm-title { grid-column: 1 / -1; font-size: 18px; margin-top: 4px; }
+  .mm-go { grid-column: 1 / -1; }
+  .map-hint { font-size: 11.5px; }
+
+  .thread { margin-top: 30px; padding-top: 24px; }
+  .thread-head { gap: 10px; padding-bottom: 17px; }
+  .thread-index { width: 27px; padding-top: 5px; font-size: 11.5px; }
+  .thread-eyebrow { margin-bottom: 6px; font-size: 10.5px; }
+  .thread-title { font-size: 27px; line-height: 1.45; }
+  .thread-lead { margin-top: 7px; font-size: 14px; }
+  .thread-toggle-btn { width: 31px; height: 31px; margin-top: 1px; }
+  .block + .block { margin-top: 24px; }
+  .block-label { font-size: 11.5px; gap: 7px; margin-bottom: 12px; }
+  .block-label small { display: none; }
+  .prose { font-size: 15px; line-height: 1.92; }
+  .logic-flow { gap: 6px 4px; }
+  .logic-step { font-size: 12.5px; padding: 5px 12px 5px 6px; gap: 7px; }
+  .logic-arrow { font-size: 14px; }
+
+  .classic { padding: 17px 17px 18px; }
+  .classic blockquote { font-size: 18px; line-height: 1.95; }
+  .classic-note p { font-size: 13px; }
+  .block-modern { padding: 19px 16px 4px; }
+  .modern-claim { font-size: 18px; }
+  .modern-detail { padding-left: 0; font-size: 13.5px; }
+  .modern-source { padding-left: 0; gap: 5px 8px; font-size: 11px; }
+  .modern-source a { margin-left: 0; }
+  .modern-detail, .modern-source { margin-top: 8px; }
+
+  .table-frame { border: 0; overflow: visible; }
+  .check-table { display: block; }
+  .check-table thead { display: none; }
+  .check-table tbody { display: block; }
+  .check-table tr {
+    display: block; margin-bottom: 9px; overflow: hidden;
+    border: 1px solid var(--line); border-radius: 3px;
+    background: rgba(255, 253, 248, .35);
+  }
+  .check-table tbody tr:nth-child(even) { background: rgba(255, 253, 248, .35); }
+  .check-table td {
+    display: grid; grid-template-columns: 65px minmax(0, 1fr); gap: 8px;
+    padding: 9px 12px; border: 0; border-top: 1px dashed var(--line-soft);
+    font-size: 13.5px; line-height: 1.85;
+  }
+  .check-table td::before {
+    content: attr(data-label); grid-column: 1;
+    color: var(--ink-3); font-size: 10.5px; font-weight: 400; line-height: 2.1;
+  }
+  .check-table td > span { grid-column: 2; min-width: 0; }
+  .check-table td:first-child { border-top: 0; background: rgba(58, 90, 64, .045); }
+  .check-table td.sign { font-weight: 500; }
+  .check-table td.note { font-size: 12.5px; }
+
+  .sugg-item { padding: 15px 16px 16px; }
+  .keyword { padding: 12px 14px 13px; }
+  .myths-grid { gap: 10px; }
+  .myth-card { padding: 28px 17px 18px; }
+  .myth-said { font-size: 18px; }
+  .source-item { grid-template-columns: 27px minmax(0, 1fr); }
+  .source-item::before { font-size: 10px; }
+  .source-link { grid-column: 2; justify-self: start; margin-top: 2px; }
+  .article-footer { margin-top: 36px; padding-top: 22px; }
+  .disc-text { font-size: 17px; }
+  .end-cta { padding-top: 28px; }
+  .end-cta-inner { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .end-cta p { font-size: 16px; }
+
+  .state-wrap { padding: 55px 0 70px; }
+  .state-title { font-size: 34px; }
+  .state-topic { font-size: 21px; }
+  .state-actions { align-items: flex-start; }
+
+  .history-panel { padding: 20px 17px 24px; }
+  .history-title { font-size: 25px; }
+  .history-item { padding: 13px 0; }
+  .history-topic { font-size: 17.5px; }
+  .toast { bottom: 20px; }
+}
+
+@media (max-width: 380px) {
+  .brand-sub { display: none; }
+  .rt-inner { gap: 4px; }
+}
+
+/* ── 减少动态效果 ─────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .state-bar::after { left: 0; width: 100%; opacity: .5; }
+}
+
+/* ── 打印 ─────────────────────────────────────────────── */
+
+@media print {
+  @page { margin: 15mm 13mm; }
+
+  html, body { background: #fff !important; }
+  body { color: #111; font-size: 10.5pt; line-height: 1.7; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  .result-top,
+  .thread-nav,
+  .history-overlay,
+  .overlay,
+  .toast,
+  .app-only,
+  .thread-toggle-btn,
+  .thread-back,
+  .map-hint,
+  .end-cta,
+  .state-actions,
+  .no-print { display: none !important; }
+
+  .result-stage { max-width: none; padding: 0 !important; margin: 0; }
+  .article { max-width: none; margin: 0; }
+  .article-head { padding-top: 0; }
+  .article-head h1 { font-size: 27pt; line-height: 1.3; }
+  .article-subtitle { font-size: 13pt; }
+  .anchor-text { font-size: 12pt; }
+  .section-head { padding-top: 15pt; margin-bottom: 12pt; }
+  .sec-tag { font-size: 8pt; }
+  .section-head h2 { font-size: 17pt; }
+
+  .thread { margin-top: 18pt; padding-top: 14pt; }
+  .thread.is-collapsed .thread-body { display: block !important; }
+  .thread-head { padding-bottom: 10pt; }
+  .thread-title { font-size: 19pt; }
+  .thread-lead { font-size: 10.5pt; }
+  .thread-index { font-size: 9pt; width: 28pt; }
+  .thread-body { padding-left: 28pt !important; }
+
+  .block + .block { margin-top: 15pt; }
+  .block-label { margin-bottom: 8pt; font-size: 8.5pt; }
+  .prose { font-size: 10.5pt; line-height: 1.8; }
+  .logic-step { font-size: 9pt; padding: 3pt 9pt 3pt 4pt; }
+  .logic-arrow { font-size: 10pt; }
+  .tcm-notes { gap: 7pt; margin-top: 9pt; }
+  .tcm-note { padding: 9pt 11pt; }
+  .tcm-note p { font-size: 9.5pt; }
+  .classic { padding: 12pt 14pt; }
+  .classic-source { font-size: 9pt; }
+  .classic blockquote { font-size: 12pt; }
+  .classic-note { margin-top: 8pt; padding-top: 7pt; }
+  .classic-note p { font-size: 9.5pt; }
+  .block-modern { padding: 12pt 14pt 4pt; }
+  .modern-claim { font-size: 12pt; }
+  .modern-detail, .modern-source { padding-left: 0; font-size: 9pt; }
+  .modern-item { padding: 9pt 0; }
+  .check-table { font-size: 9pt; }
+  .check-table th { font-size: 8pt; padding: 6pt 8pt; }
+  .check-table td { padding: 7pt 8pt; }
+  .check-table td.note { font-size: 8.5pt; }
+  .sugg-grid, .keyword-grid, .macro-grid, .myths-grid { gap: 8pt; }
+  .sugg-item, .keyword, .macro-card, .myth-card { padding: 10pt 12pt; }
+  .sugg-title, .keyword-term { font-size: 11pt; }
+  .sugg-text, .myth-truth, .myth-why, .macro-card p { font-size: 9.5pt; }
+  .myth-said { font-size: 12pt; }
+  .source-title { font-size: 9.5pt; }
+  .source-pub, .source-link { font-size: 8.5pt; }
+  .source-item { padding: 6pt 0; }
+  .disc-text { font-size: 12pt; }
+
+  .mindmap-center { break-inside: avoid; }
+  .mm-node { break-inside: avoid; min-height: 0; }
+  .mm-title { font-size: 11pt; }
+  .mm-nav, .mm-num, .mm-go { font-size: 8pt; }
+  .classic, .modern-item, .myth-card, .sugg-item, .keyword, .tcm-note, .source-item { break-inside: avoid; }
+  .check-table tr { break-inside: avoid; }
+  .section-head { break-after: avoid; }
+  .thread-head { break-after: avoid; }
+  .block-label { break-after: avoid; }
+  .mindmap-grid { margin-top: 28pt; }
+  a { color: inherit; text-decoration: none; }
+  .result-stage { padding-bottom: 0 !important; }
+}
+</style>
+</head>
+<body class="export-body">
+<main class="result-stage">
+<article class="article" id="resultArticle">
+      <header class="article-head">
+      <div class="kicker"><span>深度健康研学</span><span class="kicker-dot"></span><span class="kicker-light">2026.12.22</span></div>
+      <h1>明明很累，却睡不着：把身心的开关找回来</h1>
+      <p class="article-subtitle">给 30+ 家庭女主人的中西睡眠底层研学笔记</p>
+      <div class="article-meta">
+        <span class="meta-model">主笔 Gemini 4 Neon（4 · High）</span>
+        <span class="meta-counts">
+          <span>4 条主线</span>
+          <span class="meta-sep"></span><span>12 条参考资料</span>
+        </span>
+      </div>
+      <div class="anchor-block">
+        <span class="anchor-label">研究锚点</span>
+        <p class="anchor-text">这篇文章从中医营卫阴阳与现代睡眠生理学的交叉切口出发，拆解“明明很累，却睡不着”这一高频困扰的底层因果。对于 30 岁以上常把工作、孩子和家庭事务排在前面、直到深夜才终于得以躺下的女性来说，读懂身体为什么关不掉清醒的开关，比躺着硬熬更有用。</p>
+      </div>
+    </header>
+      
+      <section class="overview" id="overview" aria-labelledby="overview-title">
+      <div class="section-head">
+        <span class="sec-tag">全景</span>
+        <h2 id="overview-title">先看全貌，再入深处</h2>
+        <span class="sec-note">点一条主线，直接读</span>
+      </div>
+      <div class="mindmap">
+        <div class="mindmap-center">
+          <span class="mm-cap">总 主 线</span>
+          <p>明明很累却睡不着，往往不是你不够困，而是体力消耗与身心降速这两条线脱了节：身体已经想歇，警觉、思绪、肠胃或生物钟却还在继续运转。</p>
+        </div>
+        <div class="mindmap-grid"><a class="mm-node" href="#thread-1">
+      <span class="mm-num">01</span>
+      <span class="mm-nav">心神难收累却睡不着</span>
+      <span class="mm-title">明明很累，却睡不着：身体停了，警戒的阳气还没收班</span>
+      <span class="mm-go">顺着这一线读下去</span>
+    </a><a class="mm-node" href="#thread-2">
+      <span class="mm-num">02</span>
+      <span class="mm-nav">血不养魂累却睡不着</span>
+      <span class="mm-title">明明很累，却睡不着：阴血耗得太薄，夜里托不住思绪</span>
+      <span class="mm-go">顺着这一线读下去</span>
+    </a><a class="mm-node" href="#thread-3">
+      <span class="mm-num">03</span>
+      <span class="mm-nav">中焦未静累却睡不着</span>
+      <span class="mm-title">明明很累，却睡不着：晚饭与情绪压在中焦，卧下反而更堵</span>
+      <span class="mm-go">顺着这一线读下去</span>
+    </a><a class="mm-node" href="#thread-4">
+      <span class="mm-num">04</span>
+      <span class="mm-nav">节律错位累却睡不着</span>
+      <span class="mm-title">明明很累，却睡不着：白天的困意被借走，夜里的节律错了拍</span>
+      <span class="mm-go">顺着这一线读下去</span>
+    </a></div>
+        <p class="map-hint">4 条主线，各自从不同的生活切口进入。</p>
+      </div>
+    </section>
+      <section class="thread" id="thread-1" aria-labelledby="thread-1-title">
+      <div class="thread-head">
+        <span class="thread-index" aria-hidden="true">01</span>
+        <div class="thread-heading">
+          <span class="thread-eyebrow">心神难收累却睡不着</span>
+          <h3 class="thread-title" id="thread-1-title">明明很累，却睡不着：身体停了，警戒的阳气还没收班</h3>
+          <p class="thread-lead">疲惫是体力消耗，入睡靠神经与阳气转静，二者并非同步发生。</p>
+        </div>
+        
+      </div>
+      <div class="thread-body" id="thread-1-body">
+        <section class="block block-logic">
+      <h4 class="block-label"><span class="label-num">01</span><span>相关逻辑</span></h4>
+      <div class="logic-flow" role="list" aria-label="相关逻辑步骤"><span class="logic-step" role="listitem"><span class="lf-num">1</span><span>全天高频切换角色</span></span><span class="logic-arrow" aria-hidden="true">→</span><span class="logic-step" role="listitem"><span class="lf-num">2</span><span>交感神经持续警戒</span></span><span class="logic-arrow" aria-hidden="true">→</span><span class="logic-step" role="listitem"><span class="lf-num">3</span><span>卫气停在体表不收</span></span><span class="logic-arrow" aria-hidden="true">→</span><span class="logic-step" role="listitem"><span class="lf-num">4</span><span>身沉脑醒难以入眠</span></span></div>
+    </section><section class="block block-tcm">
+      <h4 class="block-label"><span class="label-num">02</span><span>中医底层</span><small>《人纪》 · 五行生克</small></h4>
+      <div class="prose"><p>很多 30+ 女性以为睡不着是因为“不够累”，其实在中医眼里，白天让你能扛住会议、盯住功课、照顾全家的，是运行在体表和周身的“卫气”。这股气天生机敏、偏于外放，白天靠它撑起清醒与反应；到了夜里，它必须顺利收归内里、与安静的阴气会合，人才能真正合眼入睡。</p><p>如果一天到晚都在高强度切换角色，直到临睡前还在盘算明天的账单、接送安排和工作收尾，身体虽然已经躺平，卫气却还停留在体表和头脑里“值夜班”。这就成了中医常说的“阳不入阴”——筋骨已经酸沉，警觉却还没撤哨。</p></div>
+      <div class="tcm-notes">
+        <div class="tcm-note"><span class="tcm-tag">《人纪》一脉</span><p>沿着《人纪》对《黄帝内经》营卫昼夜行度与“心藏神”脉络的重视来理解，睡眠好不好，首先要看阳气能不能按时收得回来、心神有没有安定的落脚处。白天用神过度、情绪一直悬在半空，心火偏浮，阳气就不肯顺着节律往下收，哪怕人累到极点，眼睛依然闭不踏实。</p></div>
+        <div class="tcm-note"><span class="tcm-tag">五行生克</span><p>按五行来说，心属火，肾属水。理想的夜间状态是“心肾相交”：上面活跃的心火要能向下温煦，下面沉静的肾水要能向上涵养，水火既济，人就踏实。白天持续操心、应付突发状况，等于一直在添柴烧旺上面的心火，火势往上飘，下方的静气就拉不住它，人自然身累心醒。</p></div>
+      </div>
+    </section><section class="block block-classics">
+      <h4 class="block-label"><span class="label-num">03</span><span>古籍原典 / 历代互证</span><small>原文不删节</small></h4>
+      <div class="classics"><article class="classic">
+      <div class="classic-head"><span class="classic-seal">原文</span><span class="classic-source">《黄帝内经·灵枢·大惑论》</span></div>
+      <blockquote>卫气不得入于阴，常留于阳。留于阳则阳气满，阳气满则阳蹻盛，不得入于阴则阴气虚，故目不瞑矣。</blockquote>
+      <div class="classic-note">
+        <span class="classic-note-label">白话直译与精解</span>
+        <p>白话直译：负责白昼警觉与护卫体表的卫气，到了夜里无法顺利回入阴分，长期停留在体表阳分。阳分的气滞留偏盛，主管睁眼与活动的阳蹻脉就会亢盛；进不去阴分，阴分就显得虚弱，所以眼睛睁着难以闭合入睡。精解：这段话精准点出“累却睡不着”的本质——不是身体不累，而是主“动”的卫气没有交接给主“静”的阴分。</p>
+      </div>
+    </article><article class="classic">
+      <div class="classic-head"><span class="classic-seal">原文</span><span class="classic-source">《类证治裁·不寐论治》</span></div>
+      <blockquote>阳气自动而之静，则寐；阴气自静而之动，则寤。不寐者，病在阳不交阴也。</blockquote>
+      <div class="classic-note">
+        <span class="classic-note-label">白话直译与精解</span>
+        <p>白话直译：阳气从白天的活动转为安静，人就能入睡；阴气从夜晚的安静转为活动，人就会醒来。睡不着的核心，在于阳气与阴气没有顺利交接。精解：睡眠本质是一场平稳的动静交接，白天绷得越紧、情绪和事务收口越晚，夜里“由动转静”的缓冲坡度就越不够。</p>
+      </div>
+    </article></div>
+    </section><section class="block block-modern">
+      <h4 class="block-label"><span class="label-num">04</span><span>现代医学互证</span><small>生理 · 营养 · 皮肤 · 睡眠</small></h4>
+      <div class="modern-list"><article class="modern-item">
+        <h4 class="modern-claim"><span class="modern-index">01</span><span>慢性入睡困难的核心机制之一是“过度觉醒”，而非缺乏困意。</span></h4>
+        <p class="modern-detail">德国睡眠学者 Riemann 团队在经典综述中整理了多项脑电、代谢与激素研究，指出许多睡不着的人在夜间仍维持着偏高的皮层高频脑电活动、交感神经张力及下丘脑-垂体-肾上腺轴警觉度。放到 30+ 女性的日常里，白天在职场决策、家庭琐事与情绪照料间不断切换，哪怕晚上躺平了，身体仍以为“还有事没处理完”。需注意，过度觉醒是综合生理与心理状态，不同人的诱因比重各有差异。</p>
+        <div class="modern-source">
+          <span class="modern-source-label">出处</span>
+          <span>Sleep Medicine Reviews, 2010</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/19481481/" target="_blank" rel="noopener noreferrer nofollow">查看来源 ↗</a>
+        </div>
+      </article><article class="modern-item">
+        <h4 class="modern-claim"><span class="modern-index">02</span><span>睡前进行慢节奏腹式呼吸，与迷走神经张力增强及入睡时间缩短有关。</span></h4>
+        <p class="modern-detail">台湾学者 Tsai 等人 2015 年的对照实验及 Zaccaro 等人 2018 年的文献回顾均提示，将呼吸放慢至每分钟约 6 次左右并延长呼气，有助于提升心率变异性、促使自主神经向副交感主导切换，从而帮助身心降速。它适合作为睡前缓冲工具，但对伴有严重焦虑或躯体疾病的失眠，不能替代规范就医。</p>
+        <div class="modern-source">
+          <span class="modern-source-label">出处</span>
+          <span>Psychophysiology, 2015；Frontiers in Human Neuroscience, 2018</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/25234581/" target="_blank" rel="noopener noreferrer nofollow">查看来源 ↗</a>
+        </div>
+      </article></div>
+    </section><section class="block block-check">
+      <h4 class="block-label"><span class="label-num">05</span><span>日常体感自检</span><small>只是参照，不是诊断</small></h4>
+      <div class="table-frame">
+      <table class="check-table">
+        <caption class="sr-only">这一条主线的日常体感自检</caption>
+        <thead><tr><th scope="col">日常体感</th><th scope="col">可以怎么理解</th><th scope="col">留个心</th></tr></thead>
+        <tbody><tr>
+      <td class="sign" data-label="日常体感"><span>身体沉得不想翻身，一闭眼脑子却像开了会，明天早饭、工作和孩子安排轮流过一遍。</span></td>
+      <td class="meaning" data-label="可以怎么理解"><span>提示大脑和交感神经仍处在白天待命的警戒状态，阳气还没完成由动转静的切换。</span></td>
+      <td class="note" data-label="留个心"><span>先别逼自己立刻睡着，给睡前留出 20 至 30 分钟不处理任何家务与消息的静音过渡段。</span></td>
+    </tr><tr>
+      <td class="sign" data-label="日常体感"><span>刚躺下时觉得胸口微微发紧，能清晰听见自己的心跳，或者下意识咬紧牙关、耸着肩膀。</span></td>
+      <td class="meaning" data-label="可以怎么理解"><span>常见于长期压力下自主神经张力偏高，心气与神志一时沉不下来。</span></td>
+      <td class="note" data-label="留个心"><span>如果伴随白天安静时也频发心悸、胸闷或头晕，建议及时就医检查心电与甲状腺等基础指标。</span></td>
+    </tr><tr>
+      <td class="sign" data-label="日常体感"><span>只要客厅有一点动静、孩子翻个身或手机亮一下屏，困意立刻散得干干净净。</span></td>
+      <td class="meaning" data-label="可以怎么理解"><span>说明浅层警觉感依然很高，风吹草动都会把人拉回清醒。</span></td>
+      <td class="note" data-label="留个心"><span>可先检查卧室光线与声音干扰，如连续数周如此并导致白天情绪低落或精力明显受影响，建议找专业医生评估。</span></td>
+    </tr><tr>
+      <td class="sign" data-label="日常体感"><span>明明已经很晚，心里却总隐隐担心漏掉某件明天的事，忍不住又拿手机确认一遍。</span></td>
+      <td class="meaning" data-label="可以怎么理解"><span>白天的“多线操心”惯性延续到了夜里，心里没有真正给这一天画上句号。</span></td>
+      <td class="note" data-label="留个心"><span>睡前拿张纸把明天最担心的三件事写下来放桌上，告诉自己“交给了纸，今晚不用脑子记”。</span></td>
+    </tr></tbody>
+      </table>
+    </div>
+    </section><section class="block block-suggest">
+      <h4 class="block-label"><span class="label-num">06</span><span>落地调养建议</span><small>日子里的做法，不是处方</small></h4>
+      <div class="sugg-grid"><article class="sugg-item">
+      <div class="sugg-top"><span class="sugg-tag" data-tag="呼吸">呼吸</span></div>
+      <h4 class="sugg-title">用温和版 4-7-8 呼吸把警戒档位拉下来</h4>
+      <p class="sugg-text">睡前关灯或只留一盏暖黄小夜灯，平躺或半靠，舌尖轻抵上颚。用鼻子安静吸气数 4 拍，轻柔屏气数 7 拍，再噘嘴缓慢、均匀吐气数 8 拍，重复 4 至 6 轮。重点是把呼气拉长、让肩膀随呼气沉下去；若屏气觉得发憋，可改成“吸 4 拍、呼 6 拍”的温和节奏，不必硬撑，头晕或孕期以自然慢呼吸为主。</p>
+    </article><article class="sugg-item">
+      <div class="sugg-top"><span class="sugg-tag" data-tag="动作">动作</span></div>
+      <h4 class="sugg-title">睡前静坐轻按神门与内关，给心神收口</h4>
+      <p class="sugg-text">睡前 15 分钟离开手机，坐在床边，用拇指指腹轮流轻按双侧手腕内侧的神门穴与前臂内侧的内关穴，每处轻柔打圈按揉一两分钟，配合缓慢吐气，力道以微微发酸、手腕松快为度。皮肤破损或明显压痛处避开，不要追求按痛。</p>
+    </article><article class="sugg-item">
+      <div class="sugg-top"><span class="sugg-tag" data-tag="食养">食养</span></div>
+      <h4 class="sugg-title">傍晚一碗清润百合莲子汤，平和心神</h4>
+      <p class="sugg-text">平时容易心烦、口干、晚上静不下来的人，傍晚或晚饭后可以煮一点百合莲子小米粥，或用干百合配去芯莲子慢炖一碗清润甜汤（少放或不放糖），作为温和的日常食养。百合与莲子均属国家公布的药食同源日常食材，但脾胃偏寒、容易拉肚子的人一次不要多吃，也不宜在临睡前半小时内大碗进食。</p>
+    </article></div>
+    </section><section class="block block-keywords">
+      <h4 class="block-label"><span class="label-num">07</span><span>中医关键词解释</span><small>本线出现的词</small></h4>
+      <div class="keyword-grid"><div class="keyword">
+      <span class="keyword-term">卫气</span>
+      <p>白天走在体表和肌肉间、管清醒警觉与护卫机体的这股阳气；夜里它需要顺着节律收归内里，人才能睡沉。</p>
+    </div><div class="keyword">
+      <span class="keyword-term">阳不交阴</span>
+      <p>指主清醒、活动的阳气在夜晚没有顺利转入主安静、修复的阴分，表现为身子发沉但头脑依然清醒。</p>
+    </div><div class="keyword">
+      <span class="keyword-term">神门穴</span>
+      <p>手腕内侧横纹靠近小指一侧，摸到一条硬筋，在这条筋靠大拇指一侧的凹陷里，属于手少阴心经，常用于睡前轻按定神。</p>
+    </div><div class="keyword">
+      <span class="keyword-term">内关穴</span>
+      <p>伸手掌心向上，从手腕内侧横纹正中往手肘方向量大约三横指宽，在中间两条明显大筋之间的凹陷处，属于手厥阴心包经，常用于缓解胸口发紧与心烦。</p>
+    </div></div>
+    </section>
+        <a class="thread-back" href="#overview">回到全景导图 ↑</a>
+      </div>
+    </section><section class="thread" id="thread-2" aria-labelledby="thread-2-title">
+      <div class="thread-head">
+        <span class="thread-index" aria-hidden="true">02</span>
+        <div class="thread-heading">
+          <span class="thread-eyebrow">血不养魂累却睡不着</span>
+          <h3 class="thread-title" id="thread-2-title">明明很累，却睡不着：阴血耗得太薄，夜里托不住思绪</h3>
+          <p class="thread-lead">长期操心、经产消耗与熬夜，会让滋养心神的底子变薄，浅睡易醒。</p>
+        </div>
+        
+      </div>
+      <div class="thread-body" id="thread-2-body">
+        <section class="block block-logic">
+      <h4 class="block-label"><span class="label-num">01</span><span>相关逻辑</span></h4>
+      <div class="logic-flow" role="list" aria-label="相关逻辑步骤"><span class="logic-step" role="listitem"><span class="lf-num">1</span><span>长期操劳耗伤阴血</span></span><span class="logic-arrow" aria-hidden="true">→</span><span class="logic-step" role="listitem"><span class="lf-num">2</span><span>肝心濡养变得单薄</span></span><span class="logic-arrow" aria-hidden="true">→</span><span class="logic-step" role="listitem"><span class="lf-num">3</span><span>夜间思绪反复打转</span></span><span class="logic-arrow" aria-hidden="true">→</span><span class="logic-step" role="listitem"><span class="lf-num">4</span><span>浅睡多梦越躺越乏</span></span></div>
+    </section><section class="block block-tcm">
+      <h4 class="block-label"><span class="label-num">02</span><span>中医底层</span><small>《人纪》 · 五行生克</small></h4>
+      <div class="prose"><p>30 岁以上的女性，经历过多年职场奔波，不少还经历过生育哺乳，加上每个月的经血消耗，中医讲“女子以血为本”，阴血这块底子本就比年轻人更容易变薄。阴血在夜里扮演的角色，就像一床厚实安稳的垫子，能把白天的思绪和神魂稳稳托住。</p><p>如果白天一直连轴转、晚上又习惯熬夜刷手机，既耗肝血又耗心阴，夜里就容易出现“虚烦”：人累得眼皮发干、腰酸背沉，心里却隐隐发慌、浮躁、梦多易醒。这种睡不着不是精力过剩，恰恰是因为滋养安静的底子不够厚，托不住神志。</p></div>
+      <div class="tcm-notes">
+        <div class="tcm-note"><span class="tcm-tag">《人纪》一脉</span><p>沿着《人纪》对《黄帝内经》“肝藏血”以及《金匮要略》重视虚劳烦扰脉络的理解，很多女性夜里凌晨一两点易醒、多梦烦躁，根子常不在“火气太大需要猛清”，而在于长期劳倦让血分濡养变薄，肝血不足以涵养心神，调养思路更讲究先省耗、再温润濡养。</p></div>
+        <div class="tcm-note"><span class="tcm-tag">五行生克</span><p>在五行里，肝属木，心属火，木能生火；同时肾属水，水能涵木。肝血就像滋养树木的养分与水分，肝血充盈，树木柔润，供给心火的热度就温和平稳；一旦阴血长期被熬夜和思虑耗薄，木干柴燥，心火就容易虚亢飘浮，夜里思绪翻涌、睡不沉。</p></div>
+      </div>
+    </section><section class="block block-classics">
+      <h4 class="block-label"><span class="label-num">03</span><span>古籍原典 / 历代互证</span><small>原文不删节</small></h4>
+      <div class="classics"><article class="classic">
+      <div class="classic-head"><span class="classic-seal">原文</span><span class="classic-source">《黄帝内经·素问·五脏生成》</span></div>
+      <blockquote>故人卧，血归于肝，肝受血而能视，足受血而能步，掌受血而能握，指受血而能摄。</blockquote>
+      <div class="classic-note">
+        <span class="classic-note-label">白话直译与精解</span>
+        <p>白话直译：人在躺下休息时，血液会回流归藏于肝脏；肝脏得到充足血液的濡养，眼睛才能看清事物，双脚得血才能稳步行走，手掌得血才能抓握，手指得血才能拿捏。精解：古人把“卧”与“血归于肝”直接相连，说明夜间的沉睡依赖充足阴血作为基础，血足则肝安、睡眠沉稳，次日眼明力足。</p>
+      </div>
+    </article><article class="classic">
+      <div class="classic-head"><span class="classic-seal">原文</span><span class="classic-source">《黄帝内经·灵枢·本神》</span></div>
+      <blockquote>肝藏血，血舍魂，肝气虚则恐，实则怒。</blockquote>
+      <div class="classic-note">
+        <span class="classic-note-label">白话直译与精解</span>
+        <p>白话直译：肝脏储藏血液，而人的神魂寄居在血液之中；肝气偏虚时人容易心怯不安，肝气郁滞偏实时则容易烦躁易怒。精解：这正是许多女性“累极却心虚烦躁、多梦易醒”的生动写照——底子里的血养不够厚，魂就安不住。</p>
+      </div>
+    </article><article class="classic">
+      <div class="classic-head"><span class="classic-seal">原文</span><span class="classic-source">《景岳全书·杂证谟·不寐》</span></div>
+      <blockquote>盖寐本乎阴，神其主也，神安则寐，神不安则不寐。</blockquote>
+      <div class="classic-note">
+        <span class="classic-note-label">白话直译与精解</span>
+        <p>白话直译：睡眠根本上依赖阴分的安静，而心神是它的主宰；心神安稳就能安睡，心神不安就会失眠。精解：张景岳指出，排除了饮食积滞或外感扰动之外，因长期思虑劳倦引起的睡不着，往往与阴血精气消耗、神无所安有关，调养重点在“养”而不在硬“压”。</p>
+      </div>
+    </article></div>
+    </section><section class="block block-modern">
+      <h4 class="block-label"><span class="label-num">04</span><span>现代医学互证</span><small>生理 · 营养 · 皮肤 · 睡眠</small></h4>
+      <div class="modern-list"><article class="modern-item">
+        <h4 class="modern-claim"><span class="modern-index">01</span><span>女性发生失眠的相对风险高于男性，且随年龄进入中年前后差距往往更明显。</span></h4>
+        <p class="modern-detail">Zhang 与 Wing 2006 年发表于《Sleep》的荟萃分析汇总了多项人群研究，发现女性出现失眠症状的相对风险显著高于男性。现代睡眠医学认为，这与女性生理周期及 35 岁后激素节律逐渐变化、家庭与职场双重心理负荷、以及铁储备或情绪压力等多重因素交织相关，并非单一原因所致。</p>
+        <div class="modern-source">
+          <span class="modern-source-label">出处</span>
+          <span>Sleep, 2006</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/16453985/" target="_blank" rel="noopener noreferrer nofollow">查看来源 ↗</a>
+        </div>
+      </article><article class="modern-item">
+        <h4 class="modern-claim"><span class="modern-index">02</span><span>持续的认知反刍与快速眼动睡眠片段化，会让人主观上觉得“几乎没睡踏实”。</span></h4>
+        <p class="modern-detail">《柳叶刀》2022 年失眠综述及 2023 年欧洲失眠指南都提到，许多困扰于“累却睡不好”的人，并非整夜完全无眠，而是微觉醒增多、快速眼动睡眠不够安稳，同时伴随对白天疲惫的担忧反刍。结果就是躺够了时间，梦多易醒，醒来依然头沉眼涩。若长期伴随明显乏力、面色苍白或经量偏多，建议在体检时顺带关注血常规与铁蛋白水平。</p>
+        <div class="modern-source">
+          <span class="modern-source-label">出处</span>
+          <span>The Lancet, 2022；Journal of Sleep Research, 2023</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/36115372/" target="_blank" rel="noopener noreferrer nofollow">查看来源 ↗</a>
+        </div>
+      </article></div>
+    </section><section class="block block-check">
+      <h4 class="block-label"><span class="label-num">05</span><span>日常体感自检</span><small>只是参照，不是诊断</small></h4>
+      <div class="table-frame">
+      <table class="check-table">
+        <caption class="sr-only">这一条主线的日常体感自检</caption>
+        <thead><tr><th scope="col">日常体感</th><th scope="col">可以怎么理解</th><th scope="col">留个心</th></tr></thead>
+        <tbody><tr>
+      <td class="sign" data-label="日常体感"><span>勉强睡着了，但一整晚像放电影一样做梦不断，天亮醒来觉得比没睡还累。</span></td>
+      <td class="meaning" data-label="可以怎么理解"><span>多半提示睡眠偏浅、微觉醒偏多，中医常从阴血濡养不足、神魂不稳来理解。</span></td>
+      <td class="note" data-label="留个心"><span>早上醒来先别急着翻手机复盘梦境，喝口温水、拉开窗帘见见自然光，帮清醒节律归位。</span></td>
+    </tr><tr>
+      <td class="sign" data-label="日常体感"><span>到了晚上眼睛发干发涩、看字容易累，手心脚心有时隐隐发烫，想把脚伸出被子。</span></td>
+      <td class="meaning" data-label="可以怎么理解"><span>常见于用眼、用脑过度叠加阴血消耗，夜间更容易出现心烦难静。</span></td>
+      <td class="note" data-label="留个心"><span>若合并经量偏大、指甲变脆或蹲起头晕，建议去医院查血常规与铁蛋白，排除隐性贫血或铁储备偏低。</span></td>
+    </tr><tr>
+      <td class="sign" data-label="日常体感"><span>前半夜还能迷糊睡着，可总在凌晨两三点自然醒来，脑子瞬间清醒，很难再接上觉。</span></td>
+      <td class="meaning" data-label="可以怎么理解"><span>凌晨 1 点到 3 点在中医十二时辰对应肝经当令，也常是夜间皮质醇波动与浅睡交替的时段。</span></td>
+      <td class="note" data-label="留个心"><span>半夜醒来千万别看时间，翻身做几次慢呼气；如果持续超过一个月且严重影响白天状态，建议寻求专业医生帮助。</span></td>
+    </tr><tr>
+      <td class="sign" data-label="日常体感"><span>白天硬撑着做事，傍晚回到家觉得特别委屈或烦躁，一点小事就容易心里冒火。</span></td>
+      <td class="meaning" data-label="可以怎么理解"><span>精力储备透支后，情绪缓冲空间变窄，越累越容易和自己较劲。</span></td>
+      <td class="note" data-label="留个心"><span>这往往不是脾气变差，而是身体在提醒你需要减少额外消耗、把休息往前排。</span></td>
+    </tr></tbody>
+      </table>
+    </div>
+    </section><section class="block block-suggest">
+      <h4 class="block-label"><span class="label-num">06</span><span>落地调养建议</span><small>日子里的做法，不是处方</small></h4>
+      <div class="sugg-grid"><article class="sugg-item">
+      <div class="sugg-top"><span class="sugg-tag" data-tag="动作">动作</span></div>
+      <h4 class="sugg-title">温水泡脚后搓暖涌泉、轻按照海</h4>
+      <p class="sugg-text">晚上用温热而不烫脚的水（手感舒适微暖即可）泡脚约 10 至 15 分钟，泡到双脚暖和、额头微微发热但别出大汗。擦干后趁着脚底温热，用手掌心来回搓热足底前部凹陷处的涌泉穴，再用拇指轻按内踝尖正下方凹陷处的照海穴一两分钟。糖尿病足、足部静脉曲张严重、皮肤破损或孕期人群，泡脚水温宜更温和、时间缩短并避开用力按压。</p>
+    </article><article class="sugg-item">
+      <div class="sugg-top"><span class="sugg-tag" data-tag="食养">食养</span></div>
+      <h4 class="sugg-title">日常餐食温和补养阴血，不急于大补</h4>
+      <p class="sugg-text">日常饮食里可以适当轮换加入酸枣仁、桑椹、大枣、黑芝麻或龙眼肉（桂圆）这类常见药食同源或家常食材，比如把炒香压碎的少量酸枣仁与小米同煮晚粥，或午后泡一杯桑椹大枣温水。注意不必追求大补，容易上火、舌苔黄腻或血糖偏高的人，龙眼肉与大枣要少放或换成更平和的百合与小米。</p>
+    </article><article class="sugg-item">
+      <div class="sugg-top"><span class="sugg-tag" data-tag="情志">情志</span></div>
+      <h4 class="sugg-title">给白天的操心设一个“下班时间”</h4>
+      <p class="sugg-text">30+ 女性很容易在白天把所有决定权和情绪安抚都揽在自己身上。试着每周挑出两三个晚上，把“必须今天做完”的家务清单砍掉一半，允许厨房留一点不完美的收尾，把省下来的半小时留给自己发呆、听音乐或早点洗漱，减少无形的情志内耗。</p>
+    </article></div>
+    </section><section class="block block-keywords">
+      <h4 class="block-label"><span class="label-num">07</span><span>中医关键词解释</span><small>本线出现的词</small></h4>
+      <div class="keyword-grid"><div class="keyword">
+      <span class="keyword-term">阴血养魂</span>
+      <p>中医讲“肝藏血、血舍魂”，意思是充足的阴血像一块厚实的垫子，托得住夜间的神魂；阴血偏薄时，人就容易浅睡、多梦或凌晨易醒。</p>
+    </div><div class="keyword">
+      <span class="keyword-term">阴血偏亏</span>
+      <p>指长期操心、熬夜、经产损耗等原因让体内濡养心神的阴分和血液变薄，人常表现出口干眼涩、劳累后反而心烦难眠。</p>
+    </div><div class="keyword">
+      <span class="keyword-term">涌泉穴</span>
+      <p>在脚底前部，用力向下弯曲脚趾时，脚掌前三分之一正中出现的凹陷处，属于足少阴肾经，温水泡脚后轻搓有助于引热下行、放松双脚。</p>
+    </div><div class="keyword">
+      <span class="keyword-term">照海穴</span>
+      <p>在脚内侧，脚踝内侧骨头最突出点的正下方边缘凹陷处，属于足少阴肾经且通阴跷脉，日常轻按常用于配合静心安眠。</p>
+    </div></div>
+    </section>
+        <a class="thread-back" href="#overview">回到全景导图 ↑</a>
+      </div>
+    </section><section class="thread" id="thread-3" aria-labelledby="thread-3-title">
+      <div class="thread-head">
+        <span class="thread-index" aria-hidden="true">03</span>
+        <div class="thread-heading">
+          <span class="thread-eyebrow">中焦未静累却睡不着</span>
+          <h3 class="thread-title" id="thread-3-title">明明很累，却睡不着：晚饭与情绪压在中焦，卧下反而更堵</h3>
+          <p class="thread-lead">胃气以向下通降为顺，晚餐过晚、过腻或带气吃饭，平躺后最易烦闷。</p>
+        </div>
+        
+      </div>
+      <div class="thread-body" id="thread-3-body">
+        <section class="block block-logic">
+      <h4 class="block-label"><span class="label-num">01</span><span>相关逻辑</span></h4>
+      <div class="logic-flow" role="list" aria-label="相关逻辑步骤"><span class="logic-step" role="listitem"><span class="lf-num">1</span><span>晚餐推迟或吃得偏腻</span></span><span class="logic-arrow" aria-hidden="true">→</span><span class="logic-step" role="listitem"><span class="lf-num">2</span><span>中焦运化被迫加班</span></span><span class="logic-arrow" aria-hidden="true">→</span><span class="logic-step" role="listitem"><span class="lf-num">3</span><span>胃气不降反向上顶</span></span><span class="logic-arrow" aria-hidden="true">→</span><span class="logic-step" role="listitem"><span class="lf-num">4</span><span>平躺闷胀难以安卧</span></span></div>
+    </section><section class="block block-tcm">
+      <h4 class="block-label"><span class="label-num">02</span><span>中医底层</span><small>《人纪》 · 五行生克</small></h4>
+      <div class="prose"><p>中医里有一句流传两千年的大实话：“胃不和则卧不安”。很多人只在睡不着时盯着大脑和情绪找原因，却忘了 30+ 家庭女主人最常见的日常：白天忙得随便扒两口，真正能坐下来吃顿像样饭菜往往已经晚上七八点，有时还得顺手把孩子剩下的半碗饭菜清理掉，或者深夜压力大忍不住点一份重口味宵夜慰劳自己。</p><p>在中医看来，胃气的特点是“以降为顺”——食物和浊气顺顺利利往下走，上面心肺和头脑才能清爽安静。一旦晚餐吃得太晚、太油、太撑，或者边生气边吃饭，中焦就得连夜加班运化，气机堵在中间下不去，人一平躺，胸腹发闷、微微泛酸，脑子跟着发烦，再累也睡不实。</p></div>
+      <div class="tcm-notes">
+        <div class="tcm-note"><span class="tcm-tag">《人纪》一脉</span><p>沿着《人纪》对《伤寒论》《金匮要略》里“保胃气”和“中焦升降”的重视来理解，后天脾胃不仅是消化食物的地方，更是全身气机升降的转盘。只要中焦有饮食停滞或寒热错杂，气机转不动，阳气就下不来，往往把晚餐吃轻、把中焦理顺，睡眠就能自己松动一大半。</p></div>
+        <div class="tcm-note"><span class="tcm-tag">五行生克</span><p>按五行生克来看，脾胃属土，肝属木。脾胃这张“后天之土”本就怕被杂食油腻堵住，更怕心情郁闷时肝木克脾土——不少妈妈白天在公司忍着压力、晚上辅导作业憋着火，情绪一横，中焦脾胃的气机立刻卡住，既消化变慢，又往上顶着心神，夜里自然卧不安稳。</p></div>
+      </div>
+    </section><section class="block block-classics">
+      <h4 class="block-label"><span class="label-num">03</span><span>古籍原典 / 历代互证</span><small>原文不删节</small></h4>
+      <div class="classics"><article class="classic">
+      <div class="classic-head"><span class="classic-seal">原文</span><span class="classic-source">《黄帝内经·素问·逆调论》</span></div>
+      <blockquote>阳明者，胃脉也，胃者，六腑之海，其气亦下行。阳明逆，不得从其道，故不得卧也。《下经》曰：胃不和则卧不安，此之谓也。</blockquote>
+      <div class="classic-note">
+        <span class="classic-note-label">白话直译与精解</span>
+        <p>白话直译：阳明指的是足阳明胃经，胃是受纳饮食水谷的大海，它的气机以向下顺行为常态。如果胃气上逆、不能顺着正常道路下行，人就无法安稳卧睡。古代医书《下经》说“胃不和则卧不安”，讲的正是这个道理。精解：胃气贵在“降”，夜里只要中焦还堵着食物、胀气或郁闷之气，平躺后气机更易上顶，人便翻来覆去睡不实。</p>
+      </div>
+    </article></div>
+    </section><section class="block block-modern">
+      <h4 class="block-label"><span class="label-num">04</span><span>现代医学互证</span><small>生理 · 营养 · 皮肤 · 睡眠</small></h4>
+      <div class="modern-list"><article class="modern-item">
+        <h4 class="modern-claim"><span class="modern-index">01</span><span>临睡前摄入较多高脂肪与高热量食物，与女性入睡变慢及睡眠效率下降显著相关。</span></h4>
+        <p class="modern-detail">Crispim 等人 2011 年在《Journal of Clinical Sleep Medicine》发表的多导睡眠监测研究观察了健康男女的饮食与睡眠记录，发现对女性而言，夜间（晚餐及宵夜）脂肪与总热量摄入越高，入睡潜伏期延长、睡眠效率降低及夜间觉醒增多的相关性越明显。需留意这是一项相关性研究，受样本量限制不能直接画上绝对因果等号，但与临床上普遍观察到的现象高度一致。</p>
+        <div class="modern-source">
+          <span class="modern-source-label">出处</span>
+          <span>Journal of Clinical Sleep Medicine, 2011</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/22171206/" target="_blank" rel="noopener noreferrer nofollow">查看来源 ↗</a>
+        </div>
+      </article><article class="modern-item">
+        <h4 class="modern-claim"><span class="modern-index">02</span><span>一项针对 18–29 岁大学生的横断面调查发现，睡前 3 小时内进食与夜间醒来次数增多有关；这是相关性，不能直接推出因果。</span></h4>
+        <p class="modern-detail">Chung 等人 2020 年对 793 名大学生的问卷调查发现，在睡前 3 小时内进食与夜间觉醒的比值比约为 1.61；调整混杂因素后关联仍存在。但这项研究是横断面调查，样本以年轻成人为主，也没有发现与入睡时间延长或睡眠时长缩短的显著关联。消化带来的身体产热、胃部活动感，以及平躺后反酸不适，是部分人主观体验的可能解释，仍需进一步研究。</p>
+        <div class="modern-source">
+          <span class="modern-source-label">出处</span>
+          <span>International Journal of Environmental Research and Public Health, 2020</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/32295235/" target="_blank" rel="noopener noreferrer nofollow">查看来源 ↗</a>
+        </div>
+      </article></div>
+    </section><section class="block block-check">
+      <h4 class="block-label"><span class="label-num">05</span><span>日常体感自检</span><small>只是参照，不是诊断</small></h4>
+      <div class="table-frame">
+      <table class="check-table">
+        <caption class="sr-only">这一条主线的日常体感自检</caption>
+        <thead><tr><th scope="col">日常体感</th><th scope="col">可以怎么理解</th><th scope="col">留个心</th></tr></thead>
+        <tbody><tr>
+      <td class="sign" data-label="日常体感"><span>下班晚、七八点才吃晚饭，或者陪孩子写完作业忍不住吃点夜宵，躺下后总觉得胃里沉甸甸、翻身不舒服。</span></td>
+      <td class="meaning" data-label="可以怎么理解"><span>提示中焦运化尚未完成，胃气偏滞，平躺反而放大了上顶的闷胀感。</span></td>
+      <td class="note" data-label="留个心"><span>尽量把晚餐结束时间往前挪到睡前 3 小时左右；若当天确实吃晚了，饭后散步 15 分钟再洗漱，不要吃完立刻躺下。</span></td>
+    </tr><tr>
+      <td class="sign" data-label="日常体感"><span>晚上躺平后容易打嗝、咽喉像有口痰黏着，或者早上起来嘴里发苦发黏。</span></td>
+      <td class="meaning" data-label="可以怎么理解"><span>多与晚餐油腻、甜食过多或隐性胃食管反流有关，也是中医“胃不和”的典型日常信号。</span></td>
+      <td class="note" data-label="留个心"><span>如果频繁出现反酸烧心、胸骨后灼热感或夜间呛咳，建议去消化内科检查评估。</span></td>
+    </tr><tr>
+      <td class="sign" data-label="日常体感"><span>白天忙到顾不上好好吃饭，或者饭桌上刚因辅导作业生了气，当晚就特别容易肚子胀、睡不踏实。</span></td>
+      <td class="meaning" data-label="可以怎么理解"><span>情绪紧张直接影响肠胃蠕动节律，中医称为肝气横逆犯胃。</span></td>
+      <td class="note" data-label="留个心"><span>边处理糟心事边吃饭最伤中焦，哪怕只有十五分钟，吃饭时也尽量放下工作消息和催促。</span></td>
+    </tr><tr>
+      <td class="sign" data-label="日常体感"><span>临睡前既觉得肚子发胀不想吃东西，又总觉得口干、心烦，枕头垫高一点才稍微好受。</span></td>
+      <td class="meaning" data-label="可以怎么理解"><span>可能提示白天的饮水、膳食纤维或晚餐结构失衡，中焦偏滞而津液不布。</span></td>
+      <td class="note" data-label="留个心"><span>可留意自己晚餐是否偏咸偏辣或主食过于精细，逐步调整成清淡易消化的搭配。</span></td>
+    </tr></tbody>
+      </table>
+    </div>
+    </section><section class="block block-suggest">
+      <h4 class="block-label"><span class="label-num">06</span><span>落地调养建议</span><small>日子里的做法，不是处方</small></h4>
+      <div class="sugg-grid"><article class="sugg-item">
+      <div class="sugg-top"><span class="sugg-tag" data-tag="食养">食养</span></div>
+      <h4 class="sugg-title">给晚饭定一个轻量化、早收口的原则</h4>
+      <p class="sugg-text">尽量在睡前 3 小时左右结束晚餐，吃到七分饱即可，把大鱼大肉、油炸和重辣尽量留到午餐。晚上以温热好消化的主食、清淡蛋白和熟蔬菜为主；如果下班实在太晚不得不补餐，选一小碗温热小米粥、蒸蛋或少量软面条，避免冷饮与高糖点心。</p>
+    </article><article class="sugg-item">
+      <div class="sugg-top"><span class="sugg-tag" data-tag="动作">动作</span></div>
+      <h4 class="sugg-title">饭后缓步走一走，睡前轻摩中脘一带</h4>
+      <p class="sugg-text">晚饭后休息半小时，在家慢走或下楼散步 15 至 20 分钟，帮助中焦气机顺畅下行。到了睡前，如果肚子早已不撑，可仰卧屈膝，搓热双手掌心，以肚脐及脐上约四横指的中脘穴一带为中心，顺时针轻柔缓摩三五十圈，力道轻缓温热即可。刚吃饱、腹部有明显疼痛、刚做过腹部手术或孕期女性，不要按揉腹部。</p>
+    </article><article class="sugg-item">
+      <div class="sugg-top"><span class="sugg-tag" data-tag="食养">食养</span></div>
+      <h4 class="sugg-title">偶有积滞闷胀时，用温和陈皮温水顺顺气</h4>
+      <p class="sugg-text">如果晚上不小心吃得偏油腻、觉得胃里发闷，第二天白天或傍晚可以用一小片陈皮配少量炒麦芽或茯苓泡温水代茶饮，都是国家公布的药食同源日常食材，味道清香温和，有助行气舒缓中焦。注意不要在临睡前喝太多水以免起夜，反酸明显者少用偏酸食材，哺乳期女性需避开麦芽。</p>
+    </article></div>
+    </section><section class="block block-keywords">
+      <h4 class="block-label"><span class="label-num">07</span><span>中医关键词解释</span><small>本线出现的词</small></h4>
+      <div class="keyword-grid"><div class="keyword">
+      <span class="keyword-term">胃气以和降为顺</span>
+      <p>胃和肠腑把吃进去的食物消化、往下推送的正常趋势；胃气顺降，胸腹就舒坦，夜里才容易平躺入睡。</p>
+    </div><div class="keyword">
+      <span class="keyword-term">中焦</span>
+      <p>大致指上腹部脾胃所在的区域，是消化饮食和气机升降的枢纽；晚饭过饱或生闷气最容易让这一带发堵。</p>
+    </div><div class="keyword">
+      <span class="keyword-term">中脘穴</span>
+      <p>在上腹部前正中线上，肚脐正中与胸口最下端骨头尖连线的中点处，是与胃气关系最密切的常用保健位置，适合饭后充分消化后以掌心轻摩温养。</p>
+    </div></div>
+    </section>
+        <a class="thread-back" href="#overview">回到全景导图 ↑</a>
+      </div>
+    </section><section class="thread" id="thread-4" aria-labelledby="thread-4-title">
+      <div class="thread-head">
+        <span class="thread-index" aria-hidden="true">04</span>
+        <div class="thread-heading">
+          <span class="thread-eyebrow">节律错位累却睡不着</span>
+          <h3 class="thread-title" id="thread-4-title">明明很累，却睡不着：白天的困意被借走，夜里的节律错了拍</h3>
+          <p class="thread-lead">午后咖啡因与睡前屏幕光，会把身体的困意信号和生物钟拧成两股。</p>
+        </div>
+        
+      </div>
+      <div class="thread-body" id="thread-4-body">
+        <section class="block block-logic">
+      <h4 class="block-label"><span class="label-num">01</span><span>相关逻辑</span></h4>
+      <div class="logic-flow" role="list" aria-label="相关逻辑步骤"><span class="logic-step" role="listitem"><span class="lf-num">1</span><span>午后咖啡借走清醒</span></span><span class="logic-arrow" aria-hidden="true">→</span><span class="logic-step" role="listitem"><span class="lf-num">2</span><span>睡前刷屏抑制褪黑素</span></span><span class="logic-arrow" aria-hidden="true">→</span><span class="logic-step" role="listitem"><span class="lf-num">3</span><span>核心体温迟迟难降</span></span><span class="logic-arrow" aria-hidden="true">→</span><span class="logic-step" role="listitem"><span class="lf-num">4</span><span>节律错拍越熬越醒</span></span></div>
+    </section><section class="block block-tcm">
+      <h4 class="block-label"><span class="label-num">02</span><span>中医底层</span><small>《人纪》 · 五行生克</small></h4>
+      <div class="prose"><p>中医谈睡眠非常讲究“与天地同纪”——也就是人的节奏要跟着天亮天黑走。白天阳气外放，需要适度活动和自然光把它彻底打开；太阳落山后光线变暗、气温回落，卫气才顺着自然信号往内里收拢，人随之产生踏实的睡意。</p><p>现代 30+ 女性的生活常常把昼夜信号搅混了：白天在冷气充足的室内久坐，困了就用午后咖啡或浓茶把精力硬拽起来；到了深夜十点半，好不容易迎来只属于自己的清净，却关着顶灯刷高亮度手机屏幕。结果白天该亮、该动的时候没放开，夜里该暗、该静的时候又强行点亮，身体彻底分不清现在该醒还是该睡。</p></div>
+      <div class="tcm-notes">
+        <div class="tcm-note"><span class="tcm-tag">《人纪》一脉</span><p>沿着《人纪》对《黄帝内经》顺应四时昼夜、区分寤寐节律的重视来理解，调睡眠不能只盯着躺上床后的那半小时，而要从早起见光、白天适度舒展和傍晚顺势收灯做起；白天的阳气用得舒展，夜里的阴分才收得踏实。</p></div>
+        <div class="tcm-note"><span class="tcm-tag">五行生克</span><p>传统中医学把昼夜更替也与五行流转相呼应：白昼如春夏之木火，讲究生发、舒展与明亮；入夜如秋冬之金水，讲究收敛、沉静与封藏。白天该动时久坐不见光，木火舒展不够；夜里该静时还对着亮屏、喝着提神饮品，金水就收不住门，昼夜的节奏自然拧巴。</p></div>
+      </div>
+    </section><section class="block block-classics">
+      <h4 class="block-label"><span class="label-num">03</span><span>古籍原典 / 历代互证</span><small>原文不删节</small></h4>
+      <div class="classics"><article class="classic">
+      <div class="classic-head"><span class="classic-seal">原文</span><span class="classic-source">《黄帝内经·灵枢·大惑论》</span></div>
+      <blockquote>夫卫气者，昼日常行于阳，夜行于阴，故阳气尽则卧，阴气尽则寤。</blockquote>
+      <div class="classic-note">
+        <span class="classic-note-label">白话直译与精解</span>
+        <p>白话直译：卫气的运行规律是，白天常行于阳分，夜晚常行于阴分；所以当阳分的气运行到尽头转入阴分时人就入睡，阴分的气运行到尽头转入阳分时人就醒来。精解：睡眠不是随时按下开关就能完成的事，它受限于体内昼夜交替的节律，顺着这股节律走，入睡才省力。</p>
+      </div>
+    </article><article class="classic">
+      <div class="classic-head"><span class="classic-seal">原文</span><span class="classic-source">《黄帝内经·灵枢·营卫生会》</span></div>
+      <blockquote>卫气行于阴二十五度，行于阳二十五度，分为昼夜，故气至阳而起，至阴而止。</blockquote>
+      <div class="classic-note">
+        <span class="classic-note-label">白话直译与精解</span>
+        <p>白话直译：卫气在夜间运行于阴分二十五周，在白天运行于阳分二十五周，由此分出昼夜；所以卫气回到阳分人就醒来起身，进入阴分人就静息入睡。精解：昼夜节律是一个首尾相连的整圈，白天的光照、活动和清醒度，直接决定夜里能不能按时进入静息段。</p>
+      </div>
+    </article></div>
+    </section><section class="block block-modern">
+      <h4 class="block-label"><span class="label-num">04</span><span>现代医学互证</span><small>生理 · 营养 · 皮肤 · 睡眠</small></h4>
+      <div class="modern-list"><article class="modern-item">
+        <h4 class="modern-claim"><span class="modern-index">01</span><span>人能不能顺利睡着，取决于“累积的困意”和“体内昼夜节律钟”两股力量是否对齐。</span></h4>
+        <p class="modern-detail">睡眠学者 Borbély 等人在 2016 年重新梳理的双过程睡眠调节理论指出，清醒时间越长，大脑里累积的睡眠稳态压力（与腺苷等物质相关）越高；但与此同时，视交叉上核主导的昼夜节律钟会按 24 小时周期释放清醒或睡眠信号。哪怕你忙了一天稳态压力很高，只要睡前强光、熬夜习惯或作息紊乱让节律钟错判为“还是白天”，就会出现“累极却清醒”的拉扯。</p>
+        <div class="modern-source">
+          <span class="modern-source-label">出处</span>
+          <span>Journal of Sleep Research, 2016</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/26762182/" target="_blank" rel="noopener noreferrer nofollow">查看来源 ↗</a>
+        </div>
+      </article><article class="modern-item">
+        <h4 class="modern-claim"><span class="modern-index">02</span><span>睡前连续看发光电子屏幕会明显抑制褪黑素分泌、推迟生物钟并延长入睡时间。</span></h4>
+        <p class="modern-detail">哈佛医学院 Chang 等人 2015 年发表于《PNAS》的对照实验显示，睡前连续使用发光电子阅读器相比阅读纸质书，会显著压低褪黑素水平、把昼夜节律向后推迟，不仅入睡变慢，次日清晨也更难彻底清醒。对于习惯在娃睡后靠刷手机找回个人空间的 30+ 女性，这一点尤其容易被低估。</p>
+        <div class="modern-source">
+          <span class="modern-source-label">出处</span>
+          <span>Proceedings of the National Academy of Sciences (PNAS), 2015</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/25535358/" target="_blank" rel="noopener noreferrer nofollow">查看来源 ↗</a>
+        </div>
+      </article><article class="modern-item">
+        <h4 class="modern-claim"><span class="modern-index">03</span><span>咖啡因对夜间睡眠的干扰延续时间很长，常在不知不觉中缩短总睡眠时长与深睡比例。</span></h4>
+        <p class="modern-detail">Gardiner 等人 2023 年发表于《Sleep Medicine Reviews》的荟萃分析纳入了 24 项研究，结果显示摄入咖啡因平均会减少约 45 分钟总睡眠时间并延长入睡时间；按常规一杯约含 107 毫克咖啡因的咖啡估算，建议至少在睡前约 8.8 小时停止饮用，才能更好避免总睡眠时间缩水。由于每个人代谢咖啡因的基因速度不同，对咖啡因敏感的人需要更早截断。</p>
+        <div class="modern-source">
+          <span class="modern-source-label">出处</span>
+          <span>Sleep Medicine Reviews, 2023</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/36870101/" target="_blank" rel="noopener noreferrer nofollow">查看来源 ↗</a>
+        </div>
+      </article><article class="modern-item">
+        <h4 class="modern-claim"><span class="modern-index">04</span><span>睡前 1 至 2 小时温水淋浴或泡澡约 10 分钟，有助通过体温回落缩短入睡时间。</span></h4>
+        <p class="modern-detail">Haghayegh 等人 2019 年发表于《Sleep Medicine Reviews》的荟萃分析指出，在睡前 1 至 2 小时用 40℃ 至 42.5℃ 温水沐浴或泡澡哪怕 10 分钟，可通过扩张手脚外周血管加速散热，促使核心体温在躺下前平稳下降，从而显著缩短入睡潜伏期并提升主观睡眠质量。注意关键在于“提前 1 至 2 小时”与“水温温和”，而非滚烫冲完立刻上床。</p>
+        <div class="modern-source">
+          <span class="modern-source-label">出处</span>
+          <span>Sleep Medicine Reviews, 2019</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/31102877/" target="_blank" rel="noopener noreferrer nofollow">查看来源 ↗</a>
+        </div>
+      </article></div>
+    </section><section class="block block-check">
+      <h4 class="block-label"><span class="label-num">05</span><span>日常体感自检</span><small>只是参照，不是诊断</small></h4>
+      <div class="table-frame">
+      <table class="check-table">
+        <caption class="sr-only">这一条主线的日常体感自检</caption>
+        <thead><tr><th scope="col">日常体感</th><th scope="col">可以怎么理解</th><th scope="col">留个心</th></tr></thead>
+        <tbody><tr>
+      <td class="sign" data-label="日常体感"><span>下午两三点习惯喝杯咖啡、浓茶或奶茶撑住精神，晚上躺下脑子却转个不停，半天静不下来。</span></td>
+      <td class="meaning" data-label="可以怎么理解"><span>提示咖啡因或其他提神饮品可能遮蔽了白天的困意，却把账记在了夜里。</span></td>
+      <td class="note" data-label="留个心"><span>连续一周尝试把咖啡、浓茶和奶茶的截断时间提前到中午 12 点或下午 2 点前，观察入睡速度的变化。</span></td>
+    </tr><tr>
+      <td class="sign" data-label="日常体感"><span>晚上九点半在沙发上困得直点头，结果洗完澡、刷二十分钟手机后，十一点反而精神抖擞。</span></td>
+      <td class="meaning" data-label="可以怎么理解"><span>强光和兴奋内容在错位时段推迟了褪黑素释放，把真正该睡的窗口硬生生错过了。</span></td>
+      <td class="note" data-label="留个心"><span>困意来了就顺势洗漱关灯，把“偷来的独处时间”挪到晚饭后或周末清晨。</span></td>
+    </tr><tr>
+      <td class="sign" data-label="日常体感"><span>工作日天天硬撑，周末一口气睡到中午十一点，结果周日晚上准时失眠。</span></td>
+      <td class="meaning" data-label="可以怎么理解"><span>周末补觉幅度过大容易造成“社交时差”，周一到周三的生物钟更容易错拍。</span></td>
+      <td class="note" data-label="留个心"><span>即便周末想多睡，尽量把起床时间控制在比工作日最多晚 1 小时以内，白天困了可午后小憩 15 至 20 分钟。</span></td>
+    </tr><tr>
+      <td class="sign" data-label="日常体感"><span>一整天待在室内办公、很少晒太阳也没怎么活动，到了晚上反而不觉得踏实困倦。</span></td>
+      <td class="meaning" data-label="可以怎么理解"><span>白天自然光照和轻度活动不足，夜间节律的“起落差”就不够分明。</span></td>
+      <td class="note" data-label="留个心"><span>起床后半小时内尽量拉开窗帘晒 10 至 15 分钟自然光，帮体内的白天时钟准时校准。</span></td>
+    </tr></tbody>
+      </table>
+    </div>
+    </section><section class="block block-suggest">
+      <h4 class="block-label"><span class="label-num">06</span><span>落地调养建议</span><small>日子里的做法，不是处方</small></h4>
+      <div class="sugg-grid"><article class="sugg-item">
+      <div class="sugg-top"><span class="sugg-tag" data-tag="起居">起居</span></div>
+      <h4 class="sugg-title">上午晒够自然光，午后给咖啡因设一条截断线</h4>
+      <p class="sugg-text">把起床后 15 分钟接触自然光（拉开窗帘或窗边走动）当成每天的第一个校准动作；同时给自己定一条咖啡与浓茶的截断线，尽量放在午后 1 至 2 点前。如果下午确实乏力，可以起身倒杯温水、伸展肩背或闭目养神 15 分钟，而不是靠大杯冰美式硬扛。</p>
+    </article><article class="sugg-item">
+      <div class="sugg-top"><span class="sugg-tag" data-tag="起居">起居</span></div>
+      <h4 class="sugg-title">把温水沐浴提前到睡前 1 至 2 小时</h4>
+      <p class="sugg-text">尽量把温水淋浴或泡脚安排在计划入睡前的 1 至 2 小时，水温以身体舒服微暖为准、时间约 10 至 15 分钟。洗完后把室内大灯换成暖黄色台灯，给核心体温留出平稳下降的窗口，也给眼睛一个明确的“天黑了”的提示。</p>
+    </article><article class="sugg-item">
+      <div class="sugg-top"><span class="sugg-tag" data-tag="动作">动作</span></div>
+      <h4 class="sugg-title">睡前半小时离屏，轻抚印堂舒展眉心</h4>
+      <p class="sugg-text">睡前半小时把手机放到够不着的桌面上充电，洗漱后用中指指腹从两眉之间的印堂穴轻轻向上推至发际线，或打小圈轻揉二三十下，顺便松开紧皱的眉头。力道以轻柔舒展为宜，避开皮肤破损处；若实在需要独处放松，换成纸质书或闭眼听一段舒缓的纯音乐。</p>
+    </article></div>
+    </section><section class="block block-keywords">
+      <h4 class="block-label"><span class="label-num">07</span><span>中医关键词解释</span><small>本线出现的词</small></h4>
+      <div class="keyword-grid"><div class="keyword">
+      <span class="keyword-term">寤寐节律</span>
+      <p>中医把醒着叫“寤”、睡着叫“寐”，二者合称寤寐节律，强调白天该精气神充足、晚上该安静沉睡，昼夜分明才不易失调。</p>
+    </div><div class="keyword">
+      <span class="keyword-term">印堂穴</span>
+      <p>两只眉毛内侧端连线的正中点，属于经外奇穴，洗漱后用指腹轻轻上下推抚或轻揉几下，有助放松眉间紧锁的肌肉与眼周疲劳。</p>
+    </div><div class="keyword">
+      <span class="keyword-term">褪黑素</span>
+      <p>夜间大脑松果体在暗光环境下分泌的一种节律信号激素，它并不像安眠药那样强行让人昏睡，而是温和地通知全身“天黑了，可以准备休息”。</p>
+    </div><div class="keyword">
+      <span class="keyword-term">核心体温回落</span>
+      <p>身体深处维持稳定的温度，通常在傍晚达到高点，入夜后逐渐回落；这一下降过程是触发睡意的重要生理信号。</p>
+    </div></div>
+    </section>
+        <a class="thread-back" href="#overview">回到全景导图 ↑</a>
+      </div>
+    </section>
+      <section class="macro-section" aria-labelledby="macro-title">
+      <div class="section-head">
+      <span class="sec-tag">时空</span>
+      <h2 id="macro-title">把它放回年份与时代里</h2>
+      <span class="sec-note">只在相关时展开</span>
+    </div>
+      <div class="macro-grid single"><article class="macro-card macro-sanyuan">
+        <div class="macro-kicker">三元九运 · 文化视角</div>
+        <span class="macro-badge">传统术数与时代大周期文化视角·非中医理论</span>
+        <h3>一个看时代气氛的文化视角</h3>
+        <p>【传统术数与时代大周期文化视角·非中医理论】在传统三元九运的大周期叙事里，2024 至 2043 年进入离火九运。“离”在卦象中属火、意象对应中年女性，也关联光明、情绪外显与心神活跃。放到文化隐喻里看，这个阶段外部资讯繁杂、人心容易浮躁外放，30+ 女性在社会与家庭中承担的能见度和责任都在上升，因此更需要留意心神安顿，避免长期紧绷导致虚火上浮、夜不能寐。这一视角属于传统文化周期观察，不代表医学诊断，也无宿命论含义。</p>
+        <div class="macro-desens"><span class="macro-desens-label">公域脱敏转译</span><p>换成人话来说，当下 30 岁以上的女性，正站在信息高密度流动、工作节奏加快与家庭统筹职责叠加的交叉口。白天要在会议、预算和琐事里保持高效输出，晚上还要接住家人和孩子的情绪，屏幕常亮、消息不断，人很容易处于外热内耗、心里一直绷着弦的状态。安顿睡眠，本质上是在高噪声的生活里，主动为自己划出一块低刺激、能安心收尾的边界。</p></div>
+      </article></div>
+      <p class="macro-skip">五运六气只与具体年份的气候、节气换季强相关的主题有关，这一篇暂无需展开。</p>
+    </section>
+      <section class="myths-section" aria-labelledby="myths-title">
+      <div class="section-head">
+        <span class="sec-tag">辨误</span>
+        <h2 id="myths-title">几个容易信错的地方</h2>
+        <span class="sec-note">误区与反常识</span>
+      </div>
+      <div class="myths-grid"><article class="myth-card">
+          <span class="myth-badge">误区</span>
+          <p class="myth-said">“睡不着就早点上床闭眼硬躺，躺久了总会迷糊过去。”</p>
+          <div class="myth-truth-tag">更准确地说</div>
+          <p class="myth-truth">没有明显困意时过早卧床，容易让大脑把“床”和“反复清醒、焦虑看表”绑定在一起，反而加重入睡困难。</p>
+          <p class="myth-why">国际睡眠医学指南在行为调理中普遍强调刺激控制原则：床只用来睡觉，躺下约二十分钟仍十分清醒，不如起身在昏暗灯光下做点枯燥缓和的事，等眼皮真正发沉再回去躺。</p>
+          <p class="myth-scene"><span>生活里</span>九点半刚哄睡孩子，自己累得不想动，索性立刻上床关灯，结果睁眼翻到十一点半反而越来越清醒。</p>
+        </article><article class="myth-card">
+          <span class="myth-badge counter">反常识</span>
+          <p class="myth-said">“下午三四点喝杯拿铁或浓茶提神，只要晚上不心慌，就不影响睡觉。”</p>
+          <div class="myth-truth-tag">更准确地说</div>
+          <p class="myth-truth">咖啡因对睡眠的影响不只体现在“睡不着”，更隐蔽的是悄悄压缩深度慢波睡眠，让你睡得浅、容易醒。</p>
+          <p class="myth-why">咖啡因通过占据腺苷受体来遮蔽困意，代谢时间因人而异且往往长达数小时。即便你主观上睡着了，残留的咖啡因仍可能拉长浅睡、减少修复性深睡。</p>
+          <p class="myth-scene"><span>生活里</span>下午开完会困得睁不开眼，点一杯冰拿铁续命，晚上十点觉得自己也能躺下，但后半夜总醒、早上起来像没睡一样。</p>
+        </article><article class="myth-card">
+          <span class="myth-badge">误区</span>
+          <p class="myth-said">“临睡前躲在被窝里刷半小时手机是为了放松，不刷反而心里空落落的。”</p>
+          <div class="myth-truth-tag">更准确地说</div>
+          <p class="myth-truth">心理上确实是在补偿白天被切碎的独处时间，但生理上，短波蓝光加上高密度信息刺激，正在同时按住褪黑素并拉高大脑警觉。</p>
+          <p class="myth-why">发光屏幕会向生物钟传递“天还没黑”的信号，而算法推送的新奇内容会持续触发情绪起伏。把独处时间挪到客厅暖光下看几页纸质书、听舒缓音频或发会儿呆，既能留住边界感，又不伤夜里的睡意。</p>
+          <p class="myth-scene"><span>生活里</span>好不容易全家都睡了，靠在床头刷短视频或逛购物软件，觉得只有这一刻属于自己，放下手机却彻底精神了。</p>
+        </article><article class="myth-card">
+          <span class="myth-badge counter">反常识</span>
+          <p class="myth-said">“睡前小酌几口红酒能助眠，微醺着倒头就睡更香。”</p>
+          <div class="myth-truth-tag">更准确地说</div>
+          <p class="myth-truth">酒精虽然可能短时间让人发困、加快入睡，却会明显破坏下半夜的睡眠结构，醒后疲惫感往往更重。</p>
+          <p class="myth-why">酒精在体内代谢后会产生反跳性觉醒效应，同时增加打鼾、夜间口干和起夜频率，还会打断快速眼动睡眠。从中医角度看，酒性辛热升散，夜饮也容易助热扰动心神。</p>
+          <p class="myth-scene"><span>生活里</span>加班应酬或带娃累极了，临睡前倒半杯红酒，确实十几分钟就迷糊过去了，可凌晨三点莫名惊醒、口干心跳，再难入睡。</p>
+        </article><article class="myth-card">
+          <span class="myth-badge">误区</span>
+          <p class="myth-said">“睡前洗个滚烫的热水澡，或泡脚泡到满身大汗，马上钻被窝睡得最快。”</p>
+          <div class="myth-truth-tag">更准确地说</div>
+          <p class="myth-truth">真正帮人入睡的不是“刚洗完时的燥热”，而是洗浴后核心体温由高向低平稳回落的那一段温差。</p>
+          <p class="myth-why">过烫的水温或出大汗会刺激交感神经兴奋，中医也讲究“汗为心之液”，夜间大汗反而耗津扰神。温水沐浴或泡脚以微微暖和、不出大汗为宜，并尽量提前到睡前 1 至 2 小时完成。</p>
+          <p class="myth-scene"><span>生活里</span>十一点才腾出空，赶紧用很热的水冲完澡、擦干立刻躺进被窝，结果浑身燥热、心跳偏快，翻来覆去半小时睡不着。</p>
+        </article></div>
+    </section>
+      <section class="sources-section" aria-labelledby="sources-title">
+      <div class="section-head">
+        <span class="sec-tag">出处</span>
+        <h2 id="sources-title">主要参考资料</h2>
+      </div>
+      <ol class="source-list"><li class="source-item">
+        <div class="source-body">
+          <p class="source-title">《黄帝内经·灵枢·大惑论》《黄帝内经·灵枢·营卫生会》《黄帝内经·灵枢·本神》</p>
+          <p class="source-pub">通行本（中医经典古籍）</p>
+        </div>
+        
+      </li><li class="source-item">
+        <div class="source-body">
+          <p class="source-title">《黄帝内经·素问·五脏生成》《黄帝内经·素问·逆调论》</p>
+          <p class="source-pub">通行本（中医经典古籍）</p>
+        </div>
+        
+      </li><li class="source-item">
+        <div class="source-body">
+          <p class="source-title">《景岳全书·杂证谟·不寐》</p>
+          <p class="source-pub">明·张介宾（张景岳）著</p>
+        </div>
+        
+      </li><li class="source-item">
+        <div class="source-body">
+          <p class="source-title">《类证治裁·不寐论治》</p>
+          <p class="source-pub">清·林珮琴著</p>
+        </div>
+        
+      </li><li class="source-item">
+        <div class="source-body">
+          <p class="source-title">The hyperarousal model of insomnia: a review of the concept and its evidence</p>
+          <p class="source-pub">Riemann D, Spiegelhalder K, Feige B, et al. Sleep Medicine Reviews, 2010</p>
+        </div>
+        <a class="source-link" href="https://pubmed.ncbi.nlm.nih.gov/19481481/" target="_blank" rel="noopener noreferrer nofollow">查看 ↗</a>
+      </li><li class="source-item">
+        <div class="source-body">
+          <p class="source-title">Insomnia</p>
+          <p class="source-pub">Perlis ML, Posner D, Riemann D, et al. The Lancet, 2022</p>
+        </div>
+        <a class="source-link" href="https://pubmed.ncbi.nlm.nih.gov/36115372/" target="_blank" rel="noopener noreferrer nofollow">查看 ↗</a>
+      </li><li class="source-item">
+        <div class="source-body">
+          <p class="source-title">Sex differences in insomnia: a meta-analysis</p>
+          <p class="source-pub">Zhang B, Wing YK. Sleep, 2006</p>
+        </div>
+        <a class="source-link" href="https://pubmed.ncbi.nlm.nih.gov/16453985/" target="_blank" rel="noopener noreferrer nofollow">查看 ↗</a>
+      </li><li class="source-item">
+        <div class="source-body">
+          <p class="source-title">The two-process model of sleep regulation: a reappraisal</p>
+          <p class="source-pub">Borbély AA, Daan S, Wirz-Justice A, Deboer T. Journal of Sleep Research, 2016</p>
+        </div>
+        <a class="source-link" href="https://pubmed.ncbi.nlm.nih.gov/26762182/" target="_blank" rel="noopener noreferrer nofollow">查看 ↗</a>
+      </li><li class="source-item">
+        <div class="source-body">
+          <p class="source-title">Evening use of light-emitting eReaders negatively affects sleep, circadian timing, and next-morning alertness</p>
+          <p class="source-pub">Chang AM, Aeschbach D, Duffy JF, Czeisler CA. Proceedings of the National Academy of Sciences (PNAS), 2015</p>
+        </div>
+        <a class="source-link" href="https://pubmed.ncbi.nlm.nih.gov/25535358/" target="_blank" rel="noopener noreferrer nofollow">查看 ↗</a>
+      </li><li class="source-item">
+        <div class="source-body">
+          <p class="source-title">The effect of caffeine on subsequent sleep: A systematic review and meta-analysis</p>
+          <p class="source-pub">Gardiner C, Weakley J, Burke LM, et al. Sleep Medicine Reviews, 2023</p>
+        </div>
+        <a class="source-link" href="https://pubmed.ncbi.nlm.nih.gov/36870101/" target="_blank" rel="noopener noreferrer nofollow">查看 ↗</a>
+      </li><li class="source-item">
+        <div class="source-body">
+          <p class="source-title">Before-bedtime passive body heating by warm shower or bath to improve sleep: A systematic review and meta-analysis</p>
+          <p class="source-pub">Haghayegh S, Khoshnevis S, Smolensky MH, Diller KR, Castriotta RJ. Sleep Medicine Reviews, 2019</p>
+        </div>
+        <a class="source-link" href="https://pubmed.ncbi.nlm.nih.gov/31102877/" target="_blank" rel="noopener noreferrer nofollow">查看 ↗</a>
+      </li><li class="source-item">
+        <div class="source-body">
+          <p class="source-title">Relationship between food intake and sleep pattern in healthy individuals</p>
+          <p class="source-pub">Crispim CA, Zimberg IZ, dos Reis BG, et al. Journal of Clinical Sleep Medicine, 2011</p>
+        </div>
+        <a class="source-link" href="https://pubmed.ncbi.nlm.nih.gov/22171206/" target="_blank" rel="noopener noreferrer nofollow">查看 ↗</a>
+      </li></ol>
+      <p class="sources-note">出处由主笔整理，AI 会有错漏。标注「待核实」的地方，是留给你的下一步；重要的说法，请回到原文核对。</p>
+    </section>
+      <footer class="article-footer">
+      <p class="disc-label">写在最后</p>
+      <p class="disc-text">本文内容为中医养生与现代睡眠医学的科普研学笔记，仅作日常起居与自我观察参考，不构成医疗诊断或治疗方案。如长期入睡困难、夜间频醒并已明显影响白天精力或情绪，建议及时前往正规医院睡眠医学科或中医科面诊评估。</p>
+      <p class="ai-note">本页为 AI 辅助整理的健康科普研学稿，不构成医疗诊断或治疗建议。若有持续不适，或正在孕期、哺乳期、用药期间，请先和医生确认，再做日常调整。</p>
+      <div class="signoff">
+        <span class="signoff-seal">知止 · 研学工坊</span>
+        <span>Gemini 4 Neon（4 · High） · 2026.12.22</span>
+      </div>
+    </footer>
+    </article>
+</main>
+<footer class="export-foot">知止 · 研学工坊　|　来自公开阅读版　|　<a href="../index.html" style="color:inherit;text-decoration:underline;text-underline-offset:3px">返回样稿目录</a></footer>
+</body>
+</html>

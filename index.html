@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知止 · 研学工坊｜公开阅读版</title>
+<meta name="description" content="知止 · 研学工坊：给 30+ 家庭女主人的深度健康研学。这里收录两篇已完成的中西互证研学成稿。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23A45A3D'/%3E%3Ctext x='32' y='25' text-anchor='middle' font-size='24' fill='%23fff' font-family='Georgia,serif'%3E知%3C/text%3E%3Ctext x='32' y='52' text-anchor='middle' font-size='24' fill='%23fff' font-family='Georgia,serif'%3E止%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #2C2A29;
+    --ink-2: #504C47;
+    --ink-3: #81786C;
+    --green: #3A5A40;
+    --green-2: #54735A;
+    --clay: #A45A3D;
+    --line: #E9E5DD;
+    --line-strong: #D5CDC0;
+    --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: #fff; }
+  body {
+    margin: 0; background: #fff; color: var(--ink);
+    font-family: var(--sans); font-size: 16px; line-height: 1.8;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; }
+  ::selection { background: rgba(58, 90, 64, .16); }
+  .shell { width: min(1080px, calc(100% - 52px)); margin: 0 auto; }
+  .site-header { border-bottom: 1px solid var(--line); }
+  .site-header .shell { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+  .seal {
+    display: inline-grid; place-items: center; width: 34px; height: 34px; background: var(--clay);
+    color: #fff; font-family: var(--serif); font-size: 13px; line-height: 1.08; letter-spacing: .04em;
+  }
+  .brand-name { font-family: var(--serif); font-size: 21px; letter-spacing: .04em; }
+  .brand-sub { color: var(--ink-3); font-size: 11.5px; letter-spacing: .11em; margin-left: 2px; }
+  .head-note { color: var(--ink-3); font-size: 12px; letter-spacing: .08em; white-space: nowrap; }
+
+  .hero { padding: clamp(54px, 9vw, 110px) 0 clamp(34px, 5vw, 64px); }
+  .eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 24px; color: var(--green); font-size: 12px; letter-spacing: .16em; }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--green); opacity: .7; }
+  h1 {
+    margin: 0; max-width: 16em; font-family: var(--serif); font-weight: 500;
+    font-size: clamp(42px, 7vw, 86px); line-height: 1.26; letter-spacing: -.015em;
+  }
+  h1 span { display: block; color: var(--green); }
+  .hero-copy { max-width: 620px; margin: 30px 0 0; color: var(--ink-2); font-size: clamp(15px, 1.7vw, 17px); line-height: 1.95; }
+  .hero-facts { display: flex; flex-wrap: wrap; gap: 10px 26px; padding: 0; margin: 30px 0 0; list-style: none; color: var(--ink-3); font-size: 12px; letter-spacing: .04em; }
+  .hero-facts li::before { content: "·"; color: var(--clay); margin-right: 8px; }
+
+  .library { border-top: 1px solid var(--line-strong); padding: 32px 0 80px; }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-bottom: 30px; }
+  .section-head h2 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 3vw, 34px); letter-spacing: .01em; }
+  .section-head p { margin: 0; color: var(--ink-3); font-size: 12px; }
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .card {
+    position: relative; display: flex; flex-direction: column; padding: 28px 30px 26px;
+    border: 1px solid var(--line); background: #fff; text-decoration: none;
+    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover { border-color: var(--green-2); transform: translateY(-2px); box-shadow: 0 14px 36px -28px rgba(34, 30, 25, .5); }
+  .card:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--ink-3); font-size: 11.5px; letter-spacing: .06em; }
+  .card-no { color: var(--clay); letter-spacing: .12em; }
+  .card h3 { margin: 20px 0 8px; font-family: var(--serif); font-weight: 500; font-size: clamp(22px, 2.3vw, 29px); line-height: 1.5; letter-spacing: .005em; }
+  .card-sub { margin: 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.85; }
+  .card-anchor { margin: 20px 0 0; color: var(--ink-2); font-size: 14px; line-height: 1.9; }
+  .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 26px; color: var(--ink-3); font-size: 11.5px; letter-spacing: .04em; }
+  .card-foot .read { color: var(--green); font-size: 12px; letter-spacing: .06em; border-bottom: 1px solid rgba(58, 90, 64, .35); padding-bottom: 2px; }
+  .card:hover .card-foot .read { border-bottom-color: var(--green); }
+
+  .about { border-top: 1px solid var(--line); padding: 48px 0 56px; }
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 56px; align-items: start; }
+  .about h2 { margin: 0 0 14px; font-family: var(--serif); font-weight: 500; font-size: 27px; }
+  .about p { margin: 0 0 14px; color: var(--ink-2); font-size: 14px; line-height: 1.95; }
+  .about p:last-child { margin-bottom: 0; }
+  .notice { padding: 22px 24px; border-left: 2px solid var(--clay); background: #fcfbf8; }
+  .notice strong { display: block; margin-bottom: 7px; color: var(--ink); font-size: 13px; font-weight: 600; letter-spacing: .05em; }
+  .notice p { margin: 0; color: var(--ink-2); font-size: 12.5px; line-height: 1.9; }
+
+  .site-footer { border-top: 1px solid var(--line); }
+  .site-footer .shell { display: flex; justify-content: space-between; gap: 20px; padding: 24px 0 34px; color: var(--ink-3); font-size: 11.5px; letter-spacing: .04em; }
+  .site-footer a { text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+  .site-footer a:hover { color: var(--green); border-bottom-color: var(--green); }
+
+  @media (max-width: 760px) {
+    .shell { width: min(100% - 32px, 1080px); }
+    .site-header .shell { min-height: 66px; }
+    .brand-sub { display: none; }
+    .head-note { font-size: 11px; }
+    .hero { padding-top: 50px; }
+    .hero-copy { margin-top: 24px; }
+    .section-head { display: block; }
+    .section-head p { margin-top: 7px; }
+    .cards { grid-template-columns: 1fr; gap: 18px; }
+    .card { padding: 24px 22px 22px; }
+    .about-grid { grid-template-columns: 1fr; gap: 30px; }
+    .site-footer .shell { display: block; }
+    .site-footer .shell span { display: block; margin-bottom: 5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .card { transition: none; }
+  }
+  @media print {
+    .site-header, .site-footer, .about .notice { display: none; }
+    .shell { width: 100%; }
+    .card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell">
+      <a class="brand" href="./" aria-label="知止 · 研学工坊 首页">
+        <span class="seal" aria-hidden="true">知<br>止</span>
+        <span class="brand-name">知止</span>
+        <span class="brand-sub">研学工坊</span>
+      </a>
+      <span class="head-note">公开阅读版 · 两篇成稿</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell">
+        <p class="eyebrow">深度健康研学 · 给 30+ 家庭女主人</p>
+        <h1>把身体的事，<span>慢慢讲清楚。</span></h1>
+        <p class="hero-copy">有些问题，不是查一个答案就过去了。它牵着睡眠、情绪、三餐、皮肤，还有家里大大小小的事。知止先把来龙去脉讲明白，再把能落进日子里的做法留给你。</p>
+        <ul class="hero-facts">
+          <li>典籍有出处</li>
+          <li>中西相互参看</li>
+          <li>回到日常能做到</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="library" aria-labelledby="library-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="library-title">两篇研学成稿</h2>
+          <p>点开即读 · 可离线保存 · 可打印</p>
+        </div>
+
+        <div class="cards">
+          <a class="card" href="studies/tired-after-35.html">
+            <div class="card-top"><span class="card-no">研学 01</span><span>DeepSeek V4.1-Flash</span></div>
+            <h3>为什么 35 岁以后越来越容易累：四个需要重新看懂的日常变化</h3>
+            <p class="card-sub">不是意志力变差，是身体在几个安静的环节上换了节奏</p>
+            <p class="card-anchor">35 岁后的疲劳，常常不是某一个器官“出了问题”，而是能量供给、修复深度与营养底物在家庭与工作的长期切分中，同时变得不那么宽裕。</p>
+            <div class="card-foot"><span>4 条主线 · 9 条资料</span><span class="read">阅读全文 →</span></div>
+          </a>
+
+          <a class="card" href="studies/tired-but-sleepless.html">
+            <div class="card-top"><span class="card-no">研学 02</span><span>Gemini 4 Neon（4 · High）</span></div>
+            <h3>明明很累，却睡不着：把身心的开关找回来</h3>
+            <p class="card-sub">给 30+ 家庭女主人的中西睡眠底层研学笔记</p>
+            <p class="card-anchor">这篇研学稿从中医营卫阴阳与现代睡眠生理学的交叉切口出发，拆解“明明很累，却睡不着”这一高频困扰的底层因果。</p>
+            <div class="card-foot"><span>4 条主线 · 12 条资料</span><span class="read">阅读全文 →</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="shell about-grid">
+        <div>
+          <h2>关于知止</h2>
+          <p>知止是一间在本地运行的中式健康研学工坊。你写下最想弄明白的那个问题，选一位主笔，也可以自己改研学提示词；它会先查典籍与文献，再按固定的骨架写成一页可以慢慢读的研学稿。</p>
+          <p>这个公开页面收录其中两篇已完成的成稿，方便直接阅读、保存和分享。需要现场发起新的研究时，请回到本机的完整互动版。</p>
+        </div>
+        <aside class="notice">
+          <strong>阅读边界</strong>
+          <p>本页内容仅作健康科普与日常调养参考，不替代医生诊断、治疗或用药建议。每个人体质与处境不同，身体持续不适请及时咨询专业医生。</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <span>知止 · 研学工坊　|　把复杂的事，讲成日子里的分寸。</span>
+      <span>2026.12　·　<a href="./">公开阅读版</a></span>
+    </div>
+  </footer>
+</body>
+</html>
